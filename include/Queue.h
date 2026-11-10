@@ -1,6 +1,8 @@
 #ifndef QUEUE_H
 #define QUEUE_H
 
+// A manually implemented circular queue that stores request IDs only.
+// FurnitureManager checks each ID against the LinkedList before scheduling it.
 class Queue {
 private:
     int* items;
@@ -18,7 +20,6 @@ public:
 
     bool enqueue(int requestId);
     bool dequeue(int& requestId);
-
     bool front(int& requestId) const;
 
     bool isEmpty() const;
@@ -28,4 +29,4 @@ public:
     void display() const;
 };
 
-#endif
+#endif // QUEUE_H

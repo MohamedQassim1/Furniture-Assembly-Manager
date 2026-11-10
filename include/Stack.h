@@ -3,18 +3,20 @@
 
 #include "FurnitureRequest.h"
 
+// Stores the old and new values for an update that can be undone.
 struct UndoAction {
     FurnitureRequest before;
     FurnitureRequest after;
 };
 
+// A manually implemented linked stack. It owns its stack nodes.
 class Stack {
 private:
     struct Node {
         UndoAction action;
         Node* next;
 
-        Node(const UndoAction& undoAction);
+        explicit Node(const UndoAction& undoAction);
     };
 
     Node* topNode;
@@ -33,8 +35,7 @@ public:
 
     bool isEmpty() const;
     int size() const;
-
     void display() const;
 };
 
-#endif
+#endif // STACK_H
