@@ -1,111 +1,19 @@
 #ifndef BST_H
 #define BST_H
-
 #include "FurnitureRequest.h"
 #include <iostream>
-
-// MEMBER 4: Implement the Binary Search Tree completely in this file.
-// Key is requestId. BST owns its tree nodes, NOT FurnitureRequest records.
-class BST {
-private:
-    struct Node {
-        FurnitureRequest* data; // Non-owning pointer into LinkedList.
-        Node* left;
-        Node* right;
-        explicit Node(FurnitureRequest* request)
-            : data(request), left(nullptr), right(nullptr) {}
-    };
-
-    Node* root;
-
-    Node* insertNode(Node* node, FurnitureRequest* request) {
-        // TODO: Recursive insertion by requestId.
-        (void)request;
-        return node;
-    }
-
-    Node* removeNode(Node* node, int requestId) {
-        // TODO: Recursive deletion; handle leaf, one-child, and two-child cases.
-        (void)requestId;
-        return node;
-    }
-
-    Node* searchNode(Node* node, int requestId) const {
-        // TODO: Recursive search by requestId.
-        (void)node;
-        (void)requestId;
-        return nullptr;
-    }
-
-    Node* findMinNode(Node* node) const {
-        // TODO: Return node with smallest key in this subtree.
-        return node;
-    }
-
-    Node* findMaxNode(Node* node) const {
-        // TODO: Return node with largest key in this subtree.
-        return node;
-    }
-
-    void inorderTraversal(Node* node) const {
-        // TODO: Left, Root, Right.
-        (void)node;
-    }
-
-    void preorderTraversal(Node* node) const {
-        // TODO: Root, Left, Right.
-        (void)node;
-    }
-
-    void postorderTraversal(Node* node) const {
-        // TODO: Left, Right, Root.
-        (void)node;
-    }
-
-    void destroyTree(Node* node) {
-        // TODO: Delete BST nodes only; NEVER delete node->data.
-        (void)node;
-    }
-
-public:
-    BST() : root(nullptr) {}
-    ~BST() { destroyTree(root); }
-
-    BST(const BST&) = delete;
-    BST& operator=(const BST&) = delete;
-
-    bool insert(FurnitureRequest* request) {
-        // TODO: Reject nullptr and duplicate IDs; insert node.
-        (void)request;
-        return false;
-    }
-
-    FurnitureRequest* search(int requestId) const {
-        Node* found = searchNode(root, requestId);
-        return found ? found->data : nullptr;
-    }
-
-    bool remove(int requestId) {
-        // TODO: Confirm key exists, then remove its tree node only.
-        (void)requestId;
-        return false;
-    }
-
-    void inorder() const { inorderTraversal(root); }
-    void preorder() const { preorderTraversal(root); }
-    void postorder() const { postorderTraversal(root); }
-
-    FurnitureRequest* findMin() const {
-        Node* node = findMinNode(root);
-        return node ? node->data : nullptr;
-    }
-
-    FurnitureRequest* findMax() const {
-        Node* node = findMaxNode(root);
-        return node ? node->data : nullptr;
-    }
-
-    bool isEmpty() const { return root == nullptr; }
+class BST {struct Node{FurnitureRequest*data;Node*left;Node*right;Node(FurnitureRequest*p):data(p),left(nullptr),right(nullptr){}};Node*root;
+ Node*insertNode(Node*n,FurnitureRequest*p){if(!n)return new(std::nothrow)Node(p);if(p->requestId<n->data->requestId)n->left=insertNode(n->left,p);else if(p->requestId>n->data->requestId)n->right=insertNode(n->right,p);return n;}
+ Node*searchNode(Node*n,int id)const{while(n){if(id==n->data->requestId)return n;n=id<n->data->requestId?n->left:n->right;}return nullptr;}
+ Node*minNode(Node*n)const{if(!n)return nullptr;while(n->left)n=n->left;return n;}
+ Node*removeNode(Node*n,int id){if(!n)return nullptr;if(id<n->data->requestId)n->left=removeNode(n->left,id);else if(id>n->data->requestId)n->right=removeNode(n->right,id);else{if(!n->left){Node*r=n->right;delete n;return r;}if(!n->right){Node*l=n->left;delete n;return l;}Node*s=minNode(n->right);n->data=s->data;n->right=removeNode(n->right,s->data->requestId);}return n;}
+ void walk(Node*n,int order)const{if(!n)return;if(order==1)std::cout<<n->data->requestId<<' ';walk(n->left,order);if(order==0)std::cout<<n->data->requestId<<' ';walk(n->right,order);if(order==2)std::cout<<n->data->requestId<<' ';}
+ void destroy(Node*n){if(n){destroy(n->left);destroy(n->right);delete n;}}
+public:BST():root(nullptr){}~BST(){destroy(root);}BST(const BST&)=delete;BST&operator=(const BST&)=delete;
+ bool insert(FurnitureRequest*p){if(!p||search(p->requestId))return false;Node*n=insertNode(root,p);if(!root)root=n;return n!=nullptr;}
+ FurnitureRequest*search(int id)const{Node*n=searchNode(root,id);return n?n->data:nullptr;}
+ bool remove(int id){if(!search(id))return false;root=removeNode(root,id);return true;}
+ void inorder()const{walk(root,0);std::cout<<'\n';}void preorder()const{walk(root,1);std::cout<<'\n';}void postorder()const{walk(root,2);std::cout<<'\n';}
+ FurnitureRequest*findMin()const{Node*n=minNode(root);return n?n->data:nullptr;}FurnitureRequest*findMax()const{Node*n=root;if(!n)return nullptr;while(n->right)n=n->right;return n->data;}bool isEmpty()const{return !root;}
 };
-
-#endif // BST_H
+#endif

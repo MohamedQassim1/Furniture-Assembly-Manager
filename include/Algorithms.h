@@ -1,28 +1,8 @@
 #ifndef ALGORITHMS_H
 #define ALGORITHMS_H
-
 #include "FurnitureRequest.h"
-
-// MEMBER 2: Implement the required standalone algorithms in this file.
-class Algorithms {
-public:
-    // Linear Search by requestId. Return nullptr if invalid/not found. O(n).
-    static FurnitureRequest* linearSearch(
-        FurnitureRequest** requests, int size, int requestId) {
-        // TODO: Implement Linear Search.
-        (void)requests;
-        (void)size;
-        (void)requestId;
-        return nullptr;
-    }
-
-    // Stable Insertion Sort by ascending quantity; sort pointer array only.
-    // Best O(n), average/worst O(n^2).
-    static void insertionSortByQuantity(FurnitureRequest** requests, int size) {
-        // TODO: Implement Insertion Sort; do not reorder LinkedList records.
-        (void)requests;
-        (void)size;
-    }
+class Algorithms {public:
+ static FurnitureRequest* linearSearch(FurnitureRequest** a,int n,int id){if(!a||n<=0)return nullptr;for(int i=0;i<n;++i)if(a[i]&&a[i]->requestId==id)return a[i];return nullptr;}
+ static void insertionSortByQuantity(FurnitureRequest** a,int n){if(!a||n<2)return;for(int i=1;i<n;++i){FurnitureRequest* key=a[i];int j=i-1;while(j>=0&&a[j]->quantity>key->quantity){a[j+1]=a[j];--j;}a[j+1]=key;}}
 };
-
-#endif // ALGORITHMS_H
+#endif
