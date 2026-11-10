@@ -52,14 +52,14 @@ namespace {
              << "\n2. Delete request"
              << "\n3. Update request details"
              << "\n4. Search request by ID"
-             << "\n5. Schedule next pending request (FIFO)"
+             << "\n5. Schedule next pending request (oldest first)"
              << "\n6. Complete request"
              << "\n7. Cancel request"
-             << "\n8. Undo last supported update"
+             << "\n8. Undo last update"
              << "\n9. Display all requests"
              << "\n10. Display pending requests"
              << "\n11. Display statistics"
-             << "\n12. Display requests sorted by quantity"
+             << "\n12. Display requests sorted by quantity (smallest first)"
              << "\n0. Exit"
              << "\n================================================\n";
     }
@@ -124,7 +124,7 @@ int main() {
                 break;
             }
             case 8:
-                cout << (manager.undoLastOperation() ? "Last supported update undone.\n" : "There is no update to undo.\n");
+                cout << (manager.undoLastOperation() ? "Last update undone.\n" : "There is no update to undo.\n");
                 break;
             case 9:
                 manager.displayAllRequests();

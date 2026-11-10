@@ -6,13 +6,11 @@ CS212 menu-driven C++ project. The required data structures are implemented manu
 
 | Owner | File to implement | Responsibility |
 |---|---|---|
-| Member 1 | `include/Stack.h` | Linked Stack and UndoAction operations |
-| Member 2 | `include/Queue.h`, `include/Algorithms.h` | Circular Queue, Linear Search, Insertion Sort |
-| Member 3 | `include/LinkedList.h` | Linked List record storage and helper operations |
-| Member 4 | `include/BST.h` | BST index and traversals, including `findMin` / `findMax` |
-| Member 5 (Team Leader) | `src/FurnitureManager.cpp`, `src/main.cpp` | Integration, workflow, validation, menu |
-
-`FurnitureRequest.h` and `FurnitureManager.h` are shared interfaces. Do not change their public fields/signatures without approval from the team leader.
+| Member 1 (Leader Member) | `src/FurnitureManager.cpp`, `src/main.cpp` | Integration, workflow, validation, menu |
+| Member 2 | `include/Stack.h` | Linked Stack and UndoAction operations |
+| Member 3 | `include/Queue.h`, `include/Algorithms.h` | Circular Queue, Linear Search, Insertion Sort |
+| Member 4 | `include/LinkedList.h` | Linked List record storage and helper operations |
+| Member 5 | `include/BST.h` | BST index and traversals, including min/max |
 
 ## One-file-per-structure convention
 
@@ -32,14 +30,7 @@ On Windows PowerShell:
 .\FurnitureAssembly.exe
 ```
 
-Or use CMake:
 
-```bash
-cmake -S . -B build
-cmake --build build
-```
-
-**Current state:** this is a team-ready starter, not a finished application. Methods marked `TODO` must be implemented and tested by their owners before the app is functional.
 
 ## Shared design rules
 

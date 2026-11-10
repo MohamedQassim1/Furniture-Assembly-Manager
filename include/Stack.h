@@ -1,61 +1,18 @@
 #ifndef STACK_H
 #define STACK_H
-
 #include "FurnitureRequest.h"
-
-// Undo information for one supported update.
-struct UndoAction {
-    FurnitureRequest before;
-    FurnitureRequest after;
-};
-
-// MEMBER 1: Implement the Stack completely in this file.
-// Manual linked-node implementation; do not use std::stack.
+#include <iostream>
+struct UndoAction { FurnitureRequest before; FurnitureRequest after; };
 class Stack {
-private:
-    struct Node {
-        UndoAction action;
-        Node* next;
-        explicit Node(const UndoAction& value) : action(value), next(nullptr) {}
-    };
-
-    Node* topNode;
-    int count;
-
+ struct Node { UndoAction action; Node* next; Node(const UndoAction& a):action(a),next(nullptr){} };
+ Node* topNode; int count;
 public:
-    Stack() : topNode(nullptr), count(0) {}
-
-    ~Stack() {
-        // TODO: Delete every node to avoid memory leaks.
-    }
-
-    Stack(const Stack&) = delete;
-    Stack& operator=(const Stack&) = delete;
-
-    bool push(const UndoAction& action) {
-        // TODO: Allocate a node, link it at the top, update count.
-        (void)action;
-        return false;
-    }
-
-    bool pop(UndoAction& action) {
-        // TODO: Return false if empty; otherwise copy, unlink, delete, decrement.
-        (void)action;
-        return false;
-    }
-
-    bool peek(UndoAction& action) const {
-        // TODO: Copy top action without removing it; false if empty.
-        (void)action;
-        return false;
-    }
-
-    bool isEmpty() const { return topNode == nullptr; }
-    int size() const { return count; }
-
-    void display() const {
-        // TODO: Display stack actions from top to bottom.
-    }
+ Stack():topNode(nullptr),count(0){} ~Stack(){UndoAction a;while(pop(a)){}}
+ Stack(const Stack&)=delete; Stack& operator=(const Stack&)=delete;
+ bool push(const UndoAction& a){Node* n=new(std::nothrow) Node(a);if(!n)return false;n->next=topNode;topNode=n;++count;return true;}
+ bool pop(UndoAction& a){if(!topNode)return false;Node* n=topNode;a=n->action;topNode=n->next;delete n;--count;return true;}
+ bool peek(UndoAction& a)const{if(!topNode)return false;a=topNode->action;return true;}
+ bool isEmpty()const{return !topNode;} int size()const{return count;}
+ void display()const{for(Node*n=topNode;n;n=n->next)std::cout<<n->action.after.requestId<<" ";std::cout<<'\n';}
 };
-
-#endif // STACK_H
+#endif
