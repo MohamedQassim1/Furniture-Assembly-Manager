@@ -2,44 +2,74 @@
 #define LINKED_LIST_H
 
 #include "FurnitureRequest.h"
+#include <iostream>
 
-// Owns the request records. Other structures must not delete these records.
+// MEMBER 3: Implement the Linked List completely in this file.
+// This list OWNS the FurnitureRequest records. Do not use std::list.
 class LinkedList {
 private:
     struct Node {
         FurnitureRequest data;
         Node* next;
-
-        explicit Node(const FurnitureRequest& request);
+        explicit Node(const FurnitureRequest& request) : data(request), next(nullptr) {}
     };
 
     Node* head;
     int count;
 
 public:
-    LinkedList();
-    ~LinkedList();
+    LinkedList() : head(nullptr), count(0) {}
 
-    // Nodes own their data, so copying the list is intentionally disabled.
+    ~LinkedList() {
+        // TODO: Delete every node.
+    }
+
     LinkedList(const LinkedList&) = delete;
     LinkedList& operator=(const LinkedList&) = delete;
 
-    bool insert(const FurnitureRequest& request);
-    bool remove(int requestId);
+    bool insert(const FurnitureRequest& request) {
+        // TODO: Insert a new record; reject duplicate requestId.
+        (void)request;
+        return false;
+    }
 
-    // The returned pointer is non-owning and is valid only while the record exists.
-    FurnitureRequest* search(int requestId);
-    bool update(const FurnitureRequest& request);
+    bool remove(int requestId) {
+        // TODO: Remove by ID and delete the owned node.
+        (void)requestId;
+        return false;
+    }
 
-    void display() const;
+    FurnitureRequest* search(int requestId) {
+        // TODO: Return pointer to stored record, or nullptr.
+        (void)requestId;
+        return nullptr;
+    }
 
-    int size() const;
-    bool isEmpty() const;
-    int countByStatus(RequestStatus status) const;
+    bool update(const FurnitureRequest& request) {
+        // TODO: Update matching record; do not change its requestId or status here.
+        (void)request;
+        return false;
+    }
 
-    // Copies pointers to existing records into a caller-provided array.
-    // Returns the number of pointers copied (never more than capacity).
-    int copyToArray(FurnitureRequest** arr, int capacity) const;
+    void display() const {
+        // TODO: Display all records.
+    }
+
+    int size() const { return count; }
+    bool isEmpty() const { return head == nullptr; }
+
+    int countByStatus(RequestStatus status) const {
+        // TODO: Count records whose status matches the argument.
+        (void)status;
+        return 0;
+    }
+
+    int copyToArray(FurnitureRequest** arr, int capacity) const {
+        // TODO: Copy pointers to stored records; do not copy or delete records.
+        (void)arr;
+        (void)capacity;
+        return 0;
+    }
 };
 
 #endif // LINKED_LIST_H

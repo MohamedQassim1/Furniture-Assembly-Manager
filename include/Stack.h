@@ -3,39 +3,59 @@
 
 #include "FurnitureRequest.h"
 
-// Stores the old and new values for an update that can be undone.
+// Undo information for one supported update.
 struct UndoAction {
     FurnitureRequest before;
     FurnitureRequest after;
 };
 
-// A manually implemented linked stack. It owns its stack nodes.
+// MEMBER 1: Implement the Stack completely in this file.
+// Manual linked-node implementation; do not use std::stack.
 class Stack {
 private:
     struct Node {
         UndoAction action;
         Node* next;
-
-        explicit Node(const UndoAction& undoAction);
+        explicit Node(const UndoAction& value) : action(value), next(nullptr) {}
     };
 
     Node* topNode;
     int count;
 
 public:
-    Stack();
-    ~Stack();
+    Stack() : topNode(nullptr), count(0) {}
+
+    ~Stack() {
+        // TODO: Delete every node to avoid memory leaks.
+    }
 
     Stack(const Stack&) = delete;
     Stack& operator=(const Stack&) = delete;
 
-    bool push(const UndoAction& action);
-    bool pop(UndoAction& action);
-    bool peek(UndoAction& action) const;
+    bool push(const UndoAction& action) {
+        // TODO: Allocate a node, link it at the top, update count.
+        (void)action;
+        return false;
+    }
 
-    bool isEmpty() const;
-    int size() const;
-    void display() const;
+    bool pop(UndoAction& action) {
+        // TODO: Return false if empty; otherwise copy, unlink, delete, decrement.
+        (void)action;
+        return false;
+    }
+
+    bool peek(UndoAction& action) const {
+        // TODO: Copy top action without removing it; false if empty.
+        (void)action;
+        return false;
+    }
+
+    bool isEmpty() const { return topNode == nullptr; }
+    int size() const { return count; }
+
+    void display() const {
+        // TODO: Display stack actions from top to bottom.
+    }
 };
 
 #endif // STACK_H

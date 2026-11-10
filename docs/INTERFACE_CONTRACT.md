@@ -1,48 +1,53 @@
 # Shared Interface Contract
 
-This document describes how team members' modules are expected to work together. Do not change a public function signature without agreement from the team leader and the affected module owner.
+Do not change public method signatures or shared model fields without team-leader approval.
 
-| File / class | Agreed responsibility | Important rules |
+| File | Owner | Contract / important rule |
 |---|---|---|
-| `FurnitureRequest.h` | Shared request model and status values | `requestId` is unique; manager assigns it. |
-| `LinkedList.h` | Main record storage | Owns records; `search` returns a non-owning pointer. |
-| `BST.h` | ID index | Owns tree nodes only; never deletes request records. |
-| `Queue.h` | FIFO scheduling | Stores request IDs only. |
-| `Stack.h` | Undo history | Stores before/after copies for supported updates. |
-| `Algorithms.h` | Required separate algorithms | Linear Search and Insertion Sort operate on an array of request pointers. |
-| `FurnitureManager.h` | System coordination | The only layer that should update multiple structures for one business operation. |
+| `include/FurnitureRequest.h` | Shared | Request record and status enum; ID is manager-assigned. |
+| `include/Stack.h` | Member 1 | Manual linked Stack; stores before/after snapshots; no `std::stack`. |
+| `include/Queue.h` | Member 2 | Manual circular-array FIFO Queue; stores IDs only; no `std::queue`. |
+| `include/LinkedList.h` | Member 3 | Owns request records; `search` returns a non-owning pointer. |
+| `include/BST.h` | Member 4 | Indexes by requestId; owns BST nodes only, never request records. Implement min/max. |
+| `include/Algorithms.h` | Member 2 | Linear Search and Insertion Sort; do not use STL algorithms as replacements. |
+| `include/FurnitureManager.h` | Shared | Public operations used by main; manager coordinates structures. |
+| `src/FurnitureManager.cpp` | Member 5 | Business rules and cross-structure consistency. |
+| `src/main.cpp` | Member 5 | Input, menu, output; do not duplicate data-structure logic. |
 
-## Function expectations
+## Required helper behavior
 
 ### LinkedList
-- `insert`: adds a copy of a request; rejects a duplicate ID.
-- `remove`: removes by ID and frees its own node.
-- `search`: returns a pointer to the stored record or `nullptr`.
-- `update`: updates the matching record while preserving the record's identity and status unless explicitly agreed otherwise.
-- `countByStatus`: counts records in the requested state.
-- `copyToArray`: copies at most `capacity` record pointers and returns the number copied. A null array or non-positive capacity should safely return zero.
+- `insert`: reject duplicate request IDs.
+- `remove`: unlink and delete the owned node.
+- `search`: return matching record pointer or `nullptr`.
+- `update`: update details while preserving request ID and status.
+- `countByStatus`: count records matching a status.
+- `copyToArray`: copy pointers to existing records, up to capacity; do not allocate/delete records.
 
 ### BST
-- `insert`: rejects null and duplicate IDs.
-- `search`: returns the indexed record pointer or `nullptr`.
-- `remove`: removes only the tree node; it must not delete the record.
-- Traversals display records in the requested order.
+- Reject null pointers and duplicate IDs.
+- `remove` deletes the BST node only, never the FurnitureRequest.
+- Implement inorder, preorder, postorder, `findMin`, and `findMax`.
 
 ### Queue
-- Implement as a circular array, not `std::queue`.
-- `dequeue` and `front` return `false` when empty and must not read invalid memory.
-- Queue stores IDs; it does not decide whether a request is still eligible for scheduling. The manager checks the Linked List and status.
+- Circular array; maintain `frontIndex`, `rearIndex`, and `count`.
+- `enqueue` returns false when full. `dequeue` and `front` return false when empty.
+- Manager checks each dequeued ID still exists and is Pending.
 
 ### Stack
-- Implement manually using linked nodes, not `std::stack`.
-- `pop` and `peek` return `false` when empty.
-- `pop` copies the action to the output parameter and releases the removed stack node.
+- Linked nodes, no STL stack.
+- `pop` and `peek` return false when empty.
+- Destructor frees every node.
 
 ### Algorithms
-- Linear Search returns `nullptr` for invalid input or when no ID matches.
-- Insertion Sort sorts ascending by `quantity`; equal quantities may retain their relative order.
-- Neither algorithm allocates nor deletes the request records.
+- Linear Search by requestId: O(n).
+- Stable Insertion Sort by quantity: best O(n), average/worst O(n^2).
+- Sort only a temporary array of pointers, never the stored list.
 
-## Important pointer rule
+## Integration / memory rules
 
-A pointer returned by `LinkedList::search` or `BST::search` must not be used after its request is deleted. The manager must remove the BST entry before deleting the Linked List record.
+- The LinkedList owns records; the BST only references them.
+- When deleting a request, remove its BST node before deleting its LinkedList node.
+- Queue may contain stale IDs after delete/cancel; Manager must skip invalid/non-Pending IDs.
+- Request IDs are immutable after assignment.
+- Undo scope in the current design is the last supported update only.
