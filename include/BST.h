@@ -3,14 +3,16 @@
 
 #include "FurnitureRequest.h"
 
+// Indexes requests by requestId. The BST owns its nodes, NOT the request records.
+// The LinkedList remains the owner of every FurnitureRequest object.
 class BST {
 private:
     struct Node {
-        FurnitureRequest* data;
+        FurnitureRequest* data; // Non-owning pointer to a record in LinkedList.
         Node* left;
         Node* right;
 
-        Node(FurnitureRequest* request);
+        explicit Node(FurnitureRequest* request);
     };
 
     Node* root;
@@ -25,7 +27,6 @@ private:
     void inorderTraversal(Node* node) const;
     void preorderTraversal(Node* node) const;
     void postorderTraversal(Node* node) const;
-
     void destroyTree(Node* node);
 
 public:
@@ -35,6 +36,7 @@ public:
     BST(const BST&) = delete;
     BST& operator=(const BST&) = delete;
 
+    // Insert rejects null pointers and duplicate request IDs.
     bool insert(FurnitureRequest* request);
     FurnitureRequest* search(int requestId) const;
     bool remove(int requestId);
@@ -49,4 +51,4 @@ public:
     bool isEmpty() const;
 };
 
-#endif
+#endif // BST_H

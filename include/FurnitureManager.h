@@ -7,6 +7,7 @@
 #include "Queue.h"
 #include "Stack.h"
 
+// Coordinates the data structures and enforces the request workflow.
 class FurnitureManager {
 private:
     LinkedList requests;
@@ -17,24 +18,28 @@ private:
     int nextRequestId;
 
 public:
-void displaySortedByQuantity() const;
     FurnitureManager();
 
+    // Request Management
     bool addRequest(const FurnitureRequest& request);
     bool deleteRequest(int requestId);
     bool updateRequest(const FurnitureRequest& request);
 
     FurnitureRequest* searchRequest(int requestId);
 
+    // Workflow Operations
     bool scheduleNextRequest();
     bool completeRequest(int requestId);
     bool cancelRequest(int requestId);
 
+    // Undo Operation
     bool undoLastOperation();
 
+    // Display Operations
     void displayAllRequests() const;
     void displayPendingRequests() const;
     void displayStatistics() const;
+    void displaySortedByQuantity() const;
 };
 
-#endif
+#endif // FURNITURE_MANAGER_H
