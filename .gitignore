@@ -2,6 +2,18 @@
 *.exe
 *.o
 *.out
+*.obj
+*.d
+*.slo
+*.lo
+*.gch
+*.pch
+*.ilk
+*.pdb
+*.so
+*.dll
+*.a
+*.lib
 
 # Build directories
 build/
