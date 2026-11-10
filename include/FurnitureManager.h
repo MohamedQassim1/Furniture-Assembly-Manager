@@ -18,6 +18,7 @@ private:
 
 public:
 void displaySortedByQuantity() const;
+void displaySortedByQuantity() const;
     FurnitureManager();
 
     bool addRequest(const FurnitureRequest& request);
@@ -31,7 +32,12 @@ void displaySortedByQuantity() const;
     bool cancelRequest(int requestId);
 
     bool undoLastOperation();
-
+ 
+    void displayAllRequests() const;
+    void displayPendingRequests() const;
+    void displayStatistics() const;
+    void displaySortedByQuantity() const;
+    
     void displayAllRequests() const;
     void displayPendingRequests() const;
     void displayStatistics() const;
