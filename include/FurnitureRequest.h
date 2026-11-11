@@ -3,35 +3,25 @@
 
 #include <string>
 
-// The current stage of a furniture assembly request.
-enum class RequestStatus {
+// Shared request status. Keep these values consistent across the project.
+enum RequestStatus {
     Pending,
     InProgress,
     Completed,
     Cancelled
 };
 
-// A single customer request. LinkedList stores the actual records.
+// Shared data for one furniture assembly request.
+// This file defines data only; it does not implement any data structure.
 struct FurnitureRequest {
-    int requestId = 0;                 // Assigned by FurnitureManager; must stay unique.
+    int requestId;
     std::string customerName;
     std::string phone;
     std::string furnitureType;
-    int quantity = 1;
+    int quantity;
     std::string address;
     std::string notes;
-    RequestStatus status = RequestStatus::Pending;
+    RequestStatus status;
 };
-
-// Keeps status messages consistent across the menu and display functions.
-inline const char* requestStatusToString(RequestStatus status) {
-    switch (status) {
-        case RequestStatus::Pending:    return "Pending";
-        case RequestStatus::InProgress: return "In Progress";
-        case RequestStatus::Completed:  return "Completed";
-        case RequestStatus::Cancelled:  return "Cancelled";
-        default:                        return "Unknown";
-    }
-}
 
 #endif // FURNITURE_REQUEST_H

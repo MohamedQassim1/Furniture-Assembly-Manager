@@ -3,24 +3,7 @@
 *.o
 *.out
 *.obj
-*.d
-*.slo
-*.lo
-*.gch
-*.pch
-*.ilk
-*.pdb
-*.so
-*.dll
-*.a
-*.lib
 
-# Build directories
-build/
-bin/
-
-# VS Code local settings
+# Local editor files
 .vscode/
-
-# Temporary files
 *.tmp
