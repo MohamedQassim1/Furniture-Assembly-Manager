@@ -1,101 +1,32 @@
-<<<<<<< HEAD
-# Furniture Assembly Request Manager (CS212)
+# Furniture Assembly Request Manager — CS212 Team Starter
 
-A C++ console project for managing furniture assembly requests.
+This package is a preparation-only project structure. It does not contain completed data structures, algorithms, a menu, or manager integration. Each member writes their own implementation in the one assigned file.
 
-## Team files (one implementation file per member)
+## Team assignments
 
-| Member | Responsibility | The only file they implement |
+| Member | Assigned file | Responsibility |
 |---|---|---|
-| Member 1 – Leader Member / System Manager | Integrate the structures and implement request workflows | `src/FurnitureManager.cpp` |
-| Member 2 | Stack | `include/Stack.h` |
-| Member 3 | Queue, Linear Search, Insertion Sort | `include/Queue.h` |
-| Member 4 | Linked List | `include/LinkedList.h` |
-| Member 5 | Binary Search Tree | `include/BST.h` |
+| Mohamed — Member 1 / Leader | `src/FurnitureManager.cpp` | Integrate the completed structures after the team finishes. Do not start integration now. |
+| Aly — Member 2 | `include/Stack.h` | Implement the required Stack. |
+| Seif — Member 3 | `include/Queue.h` | Implement the required Queue, Linear Search, and Insertion Sort in this same file. |
+| Sara — Member 4 | `include/LinkedList.h` | Implement the required Linked List. |
+| Zeyad — Member 5 | `include/BST.h` | Implement the required Binary Search Tree. |
 
-`include/FurnitureRequest.h`, `include/FurnitureManager.h`, and `src/main.cpp` are shared project files. Do not change their declarations/menu without agreement with the leader.
+## Shared files
 
-## Important rules
+- `include/FurnitureRequest.h` contains only the common request data definition used by the project.
+- `include/FurnitureManager.h` is reserved for the leader's manager declarations when integration begins.
+- `src/main.cpp` is only a placeholder. The menu is not implemented.
 
-- Implement the assigned class and all its methods in the one assigned file only.
-- Do not create a second `.cpp` file for your data structure.
-- Do not use STL containers to replace Stack, Queue, Linked List, or BST.
-- `LinkedList` owns the request records. `BST` stores pointers to those records and must not delete the records.
-- `Queue` stores request IDs only.
-- Keep the public method signatures unchanged. If a signature genuinely must change, discuss it with the leader first.
-- Do not edit another member's assigned file.
+## Team rules
 
-## Build (after all assigned methods are implemented)
+1. Each member edits only their assigned file.
+2. Do not implement another member's data structure.
+3. Do not add features that are not required by the project instructions.
+4. Do not use STL containers as replacements for the required data structures.
+5. Keep the shared request fields consistent.
+6. The leader handles integration and the menu after the members finish.
 
-Open a terminal in this folder and run:
+## Build status
 
-```bash
-g++ -std=c++17 -Wall -Wextra -pedantic -I include src/main.cpp src/FurnitureManager.cpp -o FurnitureManager
-```
-
-Run on Windows PowerShell:
-
-```powershell
-.\FurnitureManager.exe
-```
-
-The starter project is intentionally not linkable until the team implements the declared methods.
-
-## Project folders
-
-- `include/`: shared data model, interfaces, and the four member implementation files.
-- `src/`: leader integration and provided menu.
-- `docs/`: interface and workflow rules.
-=======
-# Furniture Assembly Request Manager
-
-CS212 menu-driven C++ project. The required data structures are implemented manually.
-
-## Team file ownership
-
-| Owner | File to implement | Responsibility |
-|---|---|---|
-| Member 1 (Leader Member) | `src/FurnitureManager.cpp`, `src/main.cpp` | Integration, workflow, validation, menu |
-| Member 2 | `include/Stack.h` | Linked Stack and UndoAction operations |
-| Member 3 | `include/Queue.h`, `include/Algorithms.h` | Circular Queue, Linear Search, Insertion Sort |
-| Member 4 | `include/LinkedList.h` | Linked List record storage and helper operations |
-| Member 5 | `include/BST.h` | BST index and traversals, including min/max |
-
-## One-file-per-structure convention
-
-Each data structure's class declaration and all of its method implementations belong in its single `.h` file. The methods are defined inside the class, so they are implicitly `inline` and safe to include from multiple source files. Do not recreate separate `.cpp` files for Stack, Queue, LinkedList, BST, or Algorithms.
-
-## Build
-
-After the implementation work is complete, from the project root run:
-
-```bash
-g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/main.cpp src/FurnitureManager.cpp -o FurnitureAssembly
-```
-
-On Windows PowerShell:
-
-```powershell
-.\FurnitureAssembly.exe
-```
-
-
-
-## Shared design rules
-
-- `LinkedList` owns the actual `FurnitureRequest` records.
-- `BST` owns only its tree nodes; its data pointers are non-owning pointers into the LinkedList.
-- `Queue` stores request IDs only and schedules in FIFO order. The manager validates IDs/statuses because deleted/cancelled requests may leave stale IDs in the queue.
-- `Stack` stores before/after snapshots for the agreed Undo operation.
-- Request IDs are generated by `FurnitureManager`, must be unique, and must not change during updates.
-- Sorting works on a temporary array of pointers and must not reorder the LinkedList.
-- Do not use STL containers as replacements for the required data structures.
-
-## Git collaboration
-
-Each member works only on their assigned feature branch and assigned files. Pull the latest `main` before starting. Commit and push the branch, open a Pull Request, and wait for the team leader's review/merge. Do not edit another member's owned files or shared interfaces without agreement.
-
-## Report and evidence
-
-Put the final report in `docs/`, test cases/results in `tests/`, and annotated screenshots in `screenshots/`. Record actual test outcomes only after running them.
->>>>>>> origin/main
+This starter is intentionally incomplete and is not expected to build as a complete application yet.

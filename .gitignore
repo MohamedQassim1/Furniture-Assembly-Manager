@@ -1,16 +1,9 @@
-# Executables
+# Compiled files
 *.exe
-*.out
 *.o
+*.out
+*.obj
 
-# IDE settings
+# Local editor files
 .vscode/
-.idea/
-
-# Build folders
-build/
-cmake-build-*/
-
-# OS files
-.DS_Store
-Thumbs.db
+*.tmp
