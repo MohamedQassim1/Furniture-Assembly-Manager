@@ -11,14 +11,14 @@ enum class RequestStatus {
 };
 
 struct FurnitureRequest {
-    int requestId;
+    int requestId = 0;
     std::string customerName;
     std::string phone;
     std::string furnitureType;
-    int quantity;
+    int quantity = 0;
     std::string address;
     std::string notes;
-    RequestStatus status;
+    RequestStatus status = RequestStatus::Pending;
 };
 
 #endif

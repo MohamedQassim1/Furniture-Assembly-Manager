@@ -1,26 +1,16 @@
-# Compiled files
+# Executables
 *.exe
-*.o
 *.out
-*.obj
-*.d
-*.slo
-*.lo
-*.gch
-*.pch
-*.ilk
-*.pdb
-*.so
-*.dll
-*.a
-*.lib
+*.o
 
-# Build directories
-build/
-bin/
-
-# VS Code local settings
+# IDE settings
 .vscode/
+.idea/
 
-# Temporary files
-*.tmp
+# Build folders
+build/
+cmake-build-*/
+
+# OS files
+.DS_Store
+Thumbs.db

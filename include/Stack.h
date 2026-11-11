@@ -3,6 +3,8 @@
 
 #include "FurnitureRequest.h"
 
+// MEMBER 2: Implement this entire class in this file only.
+// Stack stores before/after snapshots for the supported Undo operation.
 struct UndoAction {
     FurnitureRequest before;
     FurnitureRequest after;
@@ -13,8 +15,7 @@ private:
     struct Node {
         UndoAction action;
         Node* next;
-
-        Node(const UndoAction& undoAction);
+        explicit Node(const UndoAction& value) : action(value), next(nullptr) {}
     };
 
     Node* topNode;
@@ -30,11 +31,11 @@ public:
     bool push(const UndoAction& action);
     bool pop(UndoAction& action);
     bool peek(UndoAction& action) const;
-
     bool isEmpty() const;
     int size() const;
-
     void display() const;
 };
+
+// Add all Stack method implementations below, inside this same file.
 
 #endif
