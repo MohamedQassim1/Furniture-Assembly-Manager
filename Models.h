@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <ostream>
 
 enum class Status { Pending, Completed, Cancelled };
 
@@ -18,3 +19,39 @@ struct Component {
     int requiredQuantity;
     int availableQuantity;
 };
+
+inline const char* statusText(Status status) {
+    switch (status) {
+        case Status::Pending: return "PENDING";
+        case Status::Completed: return "COMPLETED";
+        case Status::Cancelled: return "CANCELLED";
+    }
+    return "Unknown";
+}
+
+inline void printRequest(const Request& r, std::ostream& out) {
+    out << "ID: " << r.id << " | Customer: " << r.customerName
+        << " | Furniture: " << r.furnitureName
+        << " | Time: " << r.estimatedMinutes << " min"
+        << " | Status: " << statusText(r.status) << '\n';
+}
+
+inline void printComponent(const Component& c, std::ostream& out) {
+    out << "Request: " << c.requestId << " | Component: " << c.componentId
+        << " | Name: " << c.name << " | Required: " << c.requiredQuantity
+        << " | Available: " << c.availableQuantity << '\n';
+}
+
+inline std::string trimName(const std::string& name) {
+    std::size_t first = name.find_first_not_of(" \t\r\n\f\v");
+    if (first == std::string::npos) return "";
+    std::size_t last = name.find_last_not_of(" \t\r\n\f\v");
+    return name.substr(first, last - first + 1);
+}
+
+inline bool validComponentFields(const Component& c) {
+    return c.requestId > 0 && c.componentId > 0 &&
+           !c.name.empty() && c.name.size() <= 100 &&
+           c.requiredQuantity >= 1 && c.requiredQuantity <= 10000 &&
+           c.availableQuantity >= 0 && c.availableQuantity <= 10000;
+}
