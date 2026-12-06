@@ -1,0 +1,258 @@
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: Customer name: Furniture name: Estimated minutes: OK: Operation successful.
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: Customer name: Furniture name: Estimated minutes: OK: Operation successful.
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: Component ID: Component name: Required quantity: Available quantity: OK: Operation successful.
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: Component ID: Component name: Required quantity: Available quantity: OK: Operation successful.
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Completed request: 102
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Completed request: 101
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: Customer name: Furniture name: Estimated minutes: ERROR: Check ID, values and status.
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: Component ID: Component name: Required quantity: Available quantity: ERROR: Check ID, values and status.
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: OK: Operation successful.
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: 101
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: EMPTY
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Removed history entry: 101
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: EMPTY
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Total requests: 1
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 1
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Request ID: OK: Operation successful.
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)
+
+=== FURNITURE ASSEMBLY REQUEST MANAGER ===
+ 1. Add request           2. Update request
+ 3. Search request        4. Cancel request
+ 5. Delete request        6. Show all requests
+ 7. Show BST preorder     8. Add component
+ 9. Update component     10. Remove component
+11. Search component     12. Show components
+13. Show waiting queue   14. View next request
+15. Complete next        16. Show completion history
+17. View latest          18. Remove latest history entry
+19. Show sorted requests 20. Show counts
+ 0. Exit
+Choice: 
