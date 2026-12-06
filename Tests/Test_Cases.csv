@@ -1,0 +1,210 @@
+﻿id,group,test,input,expected,actual,outcome,evidence
+01-01,01_validation,Non-numeric menu,abc,ERROR: Invalid number.,ERROR: Invalid number.,PASS,True
+01-02,01_validation,Out-of-range menu,99,Invalid menu choice.,Invalid menu choice.,PASS,True
+01-03,01_validation,Negative request ID,1 | -5 | Alex | Desk | 30,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,True
+01-04,01_validation,Zero assembly time,1 | 201 | Alex | Desk | 0,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,True
+01-05,01_validation,Time above 1440,1 | 201 | Alex | Desk | 1441,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,True
+01-06,01_validation,Whitespace-only customer,1 | 201 |     | Desk | 30,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,True
+01-07,01_validation,Add request 201,1 | 201 | Alex | Desk | 1,OK: Operation successful.,OK: Operation successful.,PASS,True
+01-08,01_validation,Duplicate request ID,1 | 201 | Alex | Desk | 30,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,True
+01-09,01_validation,Upper valid time,1 | 202 | Alex | Desk | 1440,OK: Operation successful.,OK: Operation successful.,PASS,True
+01-10,01_validation,Count unchanged by failures,20,"Total requests: 2
+Waiting requests: 2
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)","Total requests: 2
+Waiting requests: 2
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)",PASS,True
+02-01,02_requests_sort,Add request 102,1 | 102 | Alex | Desk | 60,OK: Operation successful.,OK: Operation successful.,PASS,False
+02-02,02_requests_sort,Add request 101,1 | 101 | Sam | Chair | 30,OK: Operation successful.,OK: Operation successful.,PASS,False
+02-03,02_requests_sort,Add request 103,1 | 103 | Lee | Wardrobe | 45,OK: Operation successful.,OK: Operation successful.,PASS,False
+02-04,02_requests_sort,Search existing request,3 | 102,ID: 102 | Customer: Alex | Furniture: Desk | Time: 60 min | Status: PENDING,ID: 102 | Customer: Alex | Furniture: Desk | Time: 60 min | Status: PENDING,PASS,True
+02-05,02_requests_sort,Search missing request,3 | 999,Request not found.,Request not found.,PASS,True
+02-06,02_requests_sort,Update request,2 | 102 | Alex | Desk | 45,OK: Operation successful.,OK: Operation successful.,PASS,True
+02-07,02_requests_sort,Sort by time then ID,19,"ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: PENDING
+ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING
+ID: 103 | Customer: Lee | Furniture: Wardrobe | Time: 45 min | Status: PENDING","ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: PENDING
+ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING
+ID: 103 | Customer: Lee | Furniture: Wardrobe | Time: 45 min | Status: PENDING",PASS,True
+02-08,02_requests_sort,FIFO unaffected by sorting,13,"102
+101
+103","102
+101
+103",PASS,True
+02-09,02_requests_sort,View front request,14,ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING,ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING,PASS,True
+03-01,03_bst,Add request 300,1 | 300 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+03-02,03_bst,Add request 200,1 | 200 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+03-03,03_bst,Add request 400,1 | 400 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+03-04,03_bst,Add request 350,1 | 350 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+03-05,03_bst,Add request 500,1 | 500 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+03-06,03_bst,Preorder before deletion,7,"ID: 300 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING","ID: 300 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",PASS,True
+03-07,03_bst,Reject pending deletion,5 | 300,ERROR: Cancel the pending request before deleting it.,ERROR: Cancel the pending request before deleting it.,PASS,True
+03-08,03_bst,Cancel request 300,4 | 300,OK: Operation successful.,OK: Operation successful.,PASS,False
+03-09,03_bst,Delete request 300,5 | 300,OK: Operation successful.,OK: Operation successful.,PASS,False
+03-10,03_bst,Preorder after two-child deletion,7,"ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING","ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",PASS,True
+03-11,03_bst,Inorder after deletion,6,"ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING","ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",PASS,False
+03-12,03_bst,Deleted key absent,3 | 300,Request not found.,Request not found.,PASS,True
+03-13,03_bst,Queue after deletion,13,"200
+400
+350
+500","200
+400
+350
+500",PASS,False
+04-01,04_components,Add request 201,1 | 201 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+04-02,04_components,Reject negative available quantity,8 | 201 | 1 | Legs | 4 | -1,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,True
+04-03,04_components,Add component 201/1,8 | 201 | 1 | Legs | 4 | 4,OK: Operation successful.,OK: Operation successful.,PASS,True
+04-04,04_components,Reject duplicate composite key,8 | 201 | 1 | Legs | 4 | 4,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,True
+04-05,04_components,Add component 201/2,8 | 201 | 2 | Screws | 8 | 6,OK: Operation successful.,OK: Operation successful.,PASS,True
+04-06,04_components,Update component,9 | 201 | 2 | Screws | 8 | 8,OK: Operation successful.,OK: Operation successful.,PASS,True
+04-07,04_components,Find updated component,11 | 201 | 2,Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8,Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8,PASS,True
+04-08,04_components,Remove component,10 | 201 | 1,OK: Operation successful.,OK: Operation successful.,PASS,True
+04-09,04_components,Removed component not found,11 | 201 | 1,Component not found.,Component not found.,PASS,True
+04-10,04_components,Traverse remaining components,12 | 201,Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8,Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8,PASS,True
+04-11,04_components,Reject zero required quantity,8 | 201 | 3 | Nails | 0 | 0,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,False
+04-12,04_components,Reject absent request component,8 | 999 | 1 | Legs | 4 | 4,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,False
+04-13,04_components,Reject missing component removal,10 | 201 | 99,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,False
+05-01,05_readiness_fifo,Add request 102,1 | 102 | Alex | Desk | 50,OK: Operation successful.,OK: Operation successful.,PASS,False
+05-02,05_readiness_fifo,Add request 101,1 | 101 | Sam | Chair | 30,OK: Operation successful.,OK: Operation successful.,PASS,False
+05-03,05_readiness_fifo,Add component 102/1,8 | 102 | 1 | Legs | 4 | 4,OK: Operation successful.,OK: Operation successful.,PASS,False
+05-04,05_readiness_fifo,Add component 102/2,8 | 102 | 2 | Screws | 8 | 6,OK: Operation successful.,OK: Operation successful.,PASS,False
+05-05,05_readiness_fifo,Add component 101/1,8 | 101 | 1 | Seat | 1 | 1,OK: Operation successful.,OK: Operation successful.,PASS,False
+05-06,05_readiness_fifo,Block FIFO front with shortage,15,Cannot complete: queue empty or first request not ready.,Cannot complete: queue empty or first request not ready.,PASS,True
+05-07,05_readiness_fifo,Queue unchanged after refusal,13,"102
+101","102
+101",PASS,True
+05-08,05_readiness_fifo,Replenish front request,9 | 102 | 2 | Screws | 8 | 8,OK: Operation successful.,OK: Operation successful.,PASS,True
+05-09,05_readiness_fifo,Complete FIFO request 102,15,Completed request: 102,Completed request: 102,PASS,True
+05-10,05_readiness_fifo,Complete FIFO request 101,15,Completed request: 101,Completed request: 101,PASS,True
+05-11,05_readiness_fifo,History is LIFO,16,"101
+102","101
+102",PASS,True
+05-12,05_readiness_fifo,Latest completed request,17,ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED,ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED,PASS,True
+05-13,05_readiness_fifo,Queue drained,13,EMPTY,EMPTY,PASS,True
+05-14,05_readiness_fifo,Integrated state,20,"Total requests: 2
+Waiting requests: 0 (EMPTY)
+Completion history entries: 2
+Registered components: 3","Total requests: 2
+Waiting requests: 0 (EMPTY)
+Completion history entries: 2
+Registered components: 3",PASS,True
+06-01,06_history_cleanup,Add request 102,1 | 102 | Alex | Desk | 50,OK: Operation successful.,OK: Operation successful.,PASS,False
+06-02,06_history_cleanup,Add request 101,1 | 101 | Sam | Chair | 30,OK: Operation successful.,OK: Operation successful.,PASS,False
+06-03,06_history_cleanup,Add component 102/1,8 | 102 | 1 | Legs | 4 | 4,OK: Operation successful.,OK: Operation successful.,PASS,False
+06-04,06_history_cleanup,Add component 101/1,8 | 101 | 1 | Legs | 4 | 4,OK: Operation successful.,OK: Operation successful.,PASS,False
+06-05,06_history_cleanup,Complete FIFO request 102,15,Completed request: 102,Completed request: 102,PASS,False
+06-06,06_history_cleanup,Complete FIFO request 101,15,Completed request: 101,Completed request: 101,PASS,False
+06-07,06_history_cleanup,Reject edit after completion,2 | 102 | Alex | Desk | 60,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,True
+06-08,06_history_cleanup,Reject component edit after completion,9 | 102 | 1 | Legs | 4 | 9,"ERROR: Check ID, values and status.","ERROR: Check ID, values and status.",PASS,False
+06-09,06_history_cleanup,Delete request 102,5 | 102,OK: Operation successful.,OK: Operation successful.,PASS,True
+06-10,06_history_cleanup,Remove non-top history ID,16,101,101,PASS,True
+06-11,06_history_cleanup,Deleted components absent,12 | 102,EMPTY,EMPTY,PASS,True
+06-12,06_history_cleanup,Pop latest history,18,Removed history entry: 101,Removed history entry: 101,PASS,True
+06-13,06_history_cleanup,Popped request remains completed,3 | 101,ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED,ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED,PASS,True
+06-14,06_history_cleanup,Empty history,16,EMPTY,EMPTY,PASS,True
+06-15,06_history_cleanup,Counts after cleanup,20,"Total requests: 1
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 1","Total requests: 1
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 1",PASS,True
+06-16,06_history_cleanup,Delete request 101,5 | 101,OK: Operation successful.,OK: Operation successful.,PASS,False
+06-17,06_history_cleanup,All structures empty,20,"Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)","Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)",PASS,True
+07-01,07_queue_cancel,Add request 201,1 | 201 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+07-02,07_queue_cancel,Add request 250,1 | 250 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+07-03,07_queue_cancel,Add request 400,1 | 400 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+07-04,07_queue_cancel,Add request 350,1 | 350 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+07-05,07_queue_cancel,Add request 500,1 | 500 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+07-06,07_queue_cancel,Add component 250/1,8 | 250 | 1 | Legs | 4 | 4,OK: Operation successful.,OK: Operation successful.,PASS,False
+07-07,07_queue_cancel,Cancel request 250,4 | 250,OK: Operation successful.,OK: Operation successful.,PASS,True
+07-08,07_queue_cancel,Middle removal preserves FIFO,13,"201
+400
+350
+500","201
+400
+350
+500",PASS,True
+07-09,07_queue_cancel,Cancel request 500,4 | 500,OK: Operation successful.,OK: Operation successful.,PASS,True
+07-10,07_queue_cancel,Rear removal preserves FIFO,13,"201
+400
+350","201
+400
+350",PASS,True
+07-11,07_queue_cancel,Add request 600,1 | 600 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,True
+07-12,07_queue_cancel,Enqueue after rear removal,13,"201
+400
+350
+600","201
+400
+350
+600",PASS,True
+07-13,07_queue_cancel,Cancelled status,3 | 250,ID: 250 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: CANCELLED,ID: 250 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: CANCELLED,PASS,True
+07-14,07_queue_cancel,Delete request 250,5 | 250,OK: Operation successful.,OK: Operation successful.,PASS,True
+07-15,07_queue_cancel,Cancelled request components removed,12 | 250,EMPTY,EMPTY,PASS,False
+07-16,07_queue_cancel,Final counts,20,"Total requests: 5
+Waiting requests: 4
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)","Total requests: 5
+Waiting requests: 4
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)",PASS,True
+08-01,08_empty_single,Empty BST,6,EMPTY,EMPTY,PASS,False
+08-02,08_empty_single,Empty preorder,7,EMPTY,EMPTY,PASS,False
+08-03,08_empty_single,Empty sort,19,EMPTY,EMPTY,PASS,False
+08-04,08_empty_single,Empty front,14,No waiting requests.,No waiting requests.,PASS,True
+08-05,08_empty_single,Empty completion,15,Cannot complete: queue empty or first request not ready.,Cannot complete: queue empty or first request not ready.,PASS,True
+08-06,08_empty_single,Empty peek,17,Completion history is empty.,Completion history is empty.,PASS,True
+08-07,08_empty_single,Empty pop,18,Completion history is empty.,Completion history is empty.,PASS,True
+08-08,08_empty_single,Missing deletion,5 | 999,Request not found.,Request not found.,PASS,False
+08-09,08_empty_single,Add request 1,1 | 1 | Alex | Desk | 1,OK: Operation successful.,OK: Operation successful.,PASS,True
+08-10,08_empty_single,No component means not ready,15,Cannot complete: queue empty or first request not ready.,Cannot complete: queue empty or first request not ready.,PASS,True
+08-11,08_empty_single,Add component 1/1,8 | 1 | 1 | Seat | 1 | 1,OK: Operation successful.,OK: Operation successful.,PASS,False
+08-12,08_empty_single,Complete FIFO request 1,15,Completed request: 1,Completed request: 1,PASS,True
+08-13,08_empty_single,Single node queue drained,13,EMPTY,EMPTY,PASS,True
+08-14,08_empty_single,Single node stack pop,18,Removed history entry: 1,Removed history entry: 1,PASS,True
+08-15,08_empty_single,Delete request 1,5 | 1,OK: Operation successful.,OK: Operation successful.,PASS,True
+08-16,08_empty_single,Root and all structures empty,20,"Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)","Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)",PASS,True
+08-17,08_empty_single,Add request 2,1 | 2 | Alex | Desk | 40,OK: Operation successful.,OK: Operation successful.,PASS,False
+08-18,08_empty_single,Queue reusable after empty,14,ID: 2 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING,ID: 2 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING,PASS,False
+08-19,08_empty_single,Cancel request 2,4 | 2,OK: Operation successful.,OK: Operation successful.,PASS,False
+08-20,08_empty_single,Delete request 2,5 | 2,OK: Operation successful.,OK: Operation successful.,PASS,False
+08-21,08_empty_single,Clean exit state,20,"Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)","Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)",PASS,False

@@ -1,0 +1,223 @@
+CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 01_validation
+Executed C++ program / Linux GCC / main f013ee2
+Selected captured outputs; repeated menus and setup steps omitted.
+
+[PASS] Non-numeric menu  |  Input: abc
+ERROR: Invalid number.
+[PASS] Out-of-range menu  |  Input: 99
+Invalid menu choice.
+[PASS] Negative request ID  |  Input: 1 | -5 | Alex | Desk | 30
+ERROR: Check ID, values and status.
+[PASS] Zero assembly time  |  Input: 1 | 201 | Alex | Desk | 0
+ERROR: Check ID, values and status.
+[PASS] Time above 1440  |  Input: 1 | 201 | Alex | Desk | 1441
+ERROR: Check ID, values and status.
+[PASS] Whitespace-only customer  |  Input: 1 | 201 |     | Desk | 30
+ERROR: Check ID, values and status.
+[PASS] Add request 201  |  Input: 1 | 201 | Alex | Desk | 1
+OK: Operation successful.
+[PASS] Duplicate request ID  |  Input: 1 | 201 | Alex | Desk | 30
+ERROR: Check ID, values and status.
+[PASS] Upper valid time  |  Input: 1 | 202 | Alex | Desk | 1440
+OK: Operation successful.
+[PASS] Count unchanged by failures  |  Input: 20
+Total requests: 2
+Waiting requests: 2
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)
+
+10/10 checks passed; exit code 0.
+CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 02_requests_sort
+Executed C++ program / Linux GCC / main f013ee2
+Selected captured outputs; repeated menus and setup steps omitted.
+
+[PASS] Search existing request  |  Input: 3 | 102
+ID: 102 | Customer: Alex | Furniture: Desk | Time: 60 min | Status: PENDING
+[PASS] Search missing request  |  Input: 3 | 999
+Request not found.
+[PASS] Update request  |  Input: 2 | 102 | Alex | Desk | 45
+OK: Operation successful.
+[PASS] Sort by time then ID  |  Input: 19
+ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: PENDING
+ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING
+ID: 103 | Customer: Lee | Furniture: Wardrobe | Time: 45 min | Status: PENDING
+[PASS] FIFO unaffected by sorting  |  Input: 13
+102
+101
+103
+[PASS] View front request  |  Input: 14
+ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING
+
+9/9 checks passed; exit code 0.
+CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 03_bst
+Executed C++ program / Linux GCC / main f013ee2
+Selected captured outputs; repeated menus and setup steps omitted.
+
+[PASS] Preorder before deletion  |  Input: 7
+ID: 300 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+[PASS] Reject pending deletion  |  Input: 5 | 300
+ERROR: Cancel the pending request before deleting it.
+[PASS] Preorder after two-child deletion  |  Input: 7
+ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+ID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING
+[PASS] Deleted key absent  |  Input: 3 | 300
+Request not found.
+
+13/13 checks passed; exit code 0.
+CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 04_components
+Executed C++ program / Linux GCC / main f013ee2
+Selected captured outputs; repeated menus and setup steps omitted.
+
+[PASS] Reject negative available quantity  |  Input: 8 | 201 | 1 | Legs | 4 | -1
+ERROR: Check ID, values and status.
+[PASS] Add component 201/1  |  Input: 8 | 201 | 1 | Legs | 4 | 4
+OK: Operation successful.
+[PASS] Reject duplicate composite key  |  Input: 8 | 201 | 1 | Legs | 4 | 4
+ERROR: Check ID, values and status.
+[PASS] Add component 201/2  |  Input: 8 | 201 | 2 | Screws | 8 | 6
+OK: Operation successful.
+[PASS] Update component  |  Input: 9 | 201 | 2 | Screws | 8 | 8
+OK: Operation successful.
+[PASS] Find updated component  |  Input: 11 | 201 | 2
+Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8
+[PASS] Remove component  |  Input: 10 | 201 | 1
+OK: Operation successful.
+[PASS] Removed component not found  |  Input: 11 | 201 | 1
+Component not found.
+[PASS] Traverse remaining components  |  Input: 12 | 201
+Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8
+
+13/13 checks passed; exit code 0.
+CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 05_readiness_fifo
+Executed C++ program / Linux GCC / main f013ee2
+Selected captured outputs; repeated menus and setup steps omitted.
+
+[PASS] Block FIFO front with shortage  |  Input: 15
+Cannot complete: queue empty or first request not ready.
+[PASS] Queue unchanged after refusal  |  Input: 13
+102
+101
+[PASS] Replenish front request  |  Input: 9 | 102 | 2 | Screws | 8 | 8
+OK: Operation successful.
+[PASS] Complete FIFO request 102  |  Input: 15
+Completed request: 102
+[PASS] Complete FIFO request 101  |  Input: 15
+Completed request: 101
+[PASS] History is LIFO  |  Input: 16
+101
+102
+[PASS] Latest completed request  |  Input: 17
+ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED
+[PASS] Queue drained  |  Input: 13
+EMPTY
+[PASS] Integrated state  |  Input: 20
+Total requests: 2
+Waiting requests: 0 (EMPTY)
+Completion history entries: 2
+Registered components: 3
+
+14/14 checks passed; exit code 0.
+CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 06_history_cleanup
+Executed C++ program / Linux GCC / main f013ee2
+Selected captured outputs; repeated menus and setup steps omitted.
+
+[PASS] Reject edit after completion  |  Input: 2 | 102 | Alex | Desk | 60
+ERROR: Check ID, values and status.
+[PASS] Delete request 102  |  Input: 5 | 102
+OK: Operation successful.
+[PASS] Remove non-top history ID  |  Input: 16
+101
+[PASS] Deleted components absent  |  Input: 12 | 102
+EMPTY
+[PASS] Pop latest history  |  Input: 18
+Removed history entry: 101
+[PASS] Popped request remains completed  |  Input: 3 | 101
+ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED
+[PASS] Empty history  |  Input: 16
+EMPTY
+[PASS] Counts after cleanup  |  Input: 20
+Total requests: 1
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 1
+[PASS] All structures empty  |  Input: 20
+Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)
+
+17/17 checks passed; exit code 0.
+CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 07_queue_cancel
+Executed C++ program / Linux GCC / main f013ee2
+Selected captured outputs; repeated menus and setup steps omitted.
+
+[PASS] Cancel request 250  |  Input: 4 | 250
+OK: Operation successful.
+[PASS] Middle removal preserves FIFO  |  Input: 13
+201
+400
+350
+500
+[PASS] Cancel request 500  |  Input: 4 | 500
+OK: Operation successful.
+[PASS] Rear removal preserves FIFO  |  Input: 13
+201
+400
+350
+[PASS] Add request 600  |  Input: 1 | 600 | Alex | Desk | 40
+OK: Operation successful.
+[PASS] Enqueue after rear removal  |  Input: 13
+201
+400
+350
+600
+[PASS] Cancelled status  |  Input: 3 | 250
+ID: 250 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: CANCELLED
+[PASS] Delete request 250  |  Input: 5 | 250
+OK: Operation successful.
+[PASS] Final counts  |  Input: 20
+Total requests: 5
+Waiting requests: 4
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)
+
+16/16 checks passed; exit code 0.
+CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 08_empty_single
+Executed C++ program / Linux GCC / main f013ee2
+Selected captured outputs; repeated menus and setup steps omitted.
+
+[PASS] Empty front  |  Input: 14
+No waiting requests.
+[PASS] Empty completion  |  Input: 15
+Cannot complete: queue empty or first request not ready.
+[PASS] Empty peek  |  Input: 17
+Completion history is empty.
+[PASS] Empty pop  |  Input: 18
+Completion history is empty.
+[PASS] Add request 1  |  Input: 1 | 1 | Alex | Desk | 1
+OK: Operation successful.
+[PASS] No component means not ready  |  Input: 15
+Cannot complete: queue empty or first request not ready.
+[PASS] Complete FIFO request 1  |  Input: 15
+Completed request: 1
+[PASS] Single node queue drained  |  Input: 13
+EMPTY
+[PASS] Single node stack pop  |  Input: 18
+Removed history entry: 1
+[PASS] Delete request 1  |  Input: 5 | 1
+OK: Operation successful.
+[PASS] Root and all structures empty  |  Input: 20
+Total requests: 0 (EMPTY)
+Waiting requests: 0 (EMPTY)
+Completion history entries: 0 (EMPTY)
+Registered components: 0 (EMPTY)
+
+21/21 checks passed; exit code 0.
+
+TOTAL: 113/113 PASS

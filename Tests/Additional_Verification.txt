@@ -1,0 +1,26 @@
+CS212 - Furniture Assembly Request Manager / Final technical preflight
+Source baseline: f013ee2c0ec994e46e95a53bfa5492fffbc1004d
+Review date: 4 December 2026
+
+All eight C++ source blobs matched the GitHub main baseline. No source was edited.
+GCC 14.2.0 (Linux): compiled using C++17, -Wall -Wextra -Wpedantic -Werror.
+Result: 113/113 exact-response checks passed, eight processes exited with code 0 and empty stderr.
+Clang 17.0.0 (Linux): compiled with C++17, -Wall -Wextra -Wpedantic -Werror, -g -O1,
+-fsanitize=address,undefined and -fno-omit-frame-pointer.
+Run with ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 and UBSAN_OPTIONS=halt_on_error=1.
+Result: 113/113 exact-response checks passed, eight processes exited with code 0 and empty stderr.
+All eight input streams and captured stdout files matched the original test evidence byte-for-byte in both reruns.
+
+These runs repeated the same 113 checks using two builds; they are not 226 distinct cases.
+No sanitizer diagnostics were observed in these executions; this does not prove absence of all bugs or memory errors.
+Windows GCC build and core workflows were previously exercised by the team leader. A fresh checkout on the actual demo laptop is still required.
+
+Source blob hashes (Git SHA-1):
+fb4e5b9081af432693a583a4501fd4a3034f8c65  AssemblySystem.h
+fe59273e15c5b6f4c9e2ca6f65abafdfd44b639c  BST.h
+c393c5310292535e689396fbc6587a3b8e2bceb0  LinkedList.h
+2d950401ac0c9ba296bdf20ff031034e8cee29f8  Models.h
+6ea9d4d242a9129ff2e3b221f1f4f6078a99545c  Queue.h
+b3a4d9c9fbc480e92d717346c291a2416cf6dfa4  Sorting.h
+9fde63e51467949a3305394a02d70cc69bb6d2ba  Stack.h
+3d6c8eebc66a06d4f1df99cab0e6678ff0ac9af3  main.cpp
