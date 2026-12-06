@@ -1,0 +1,1132 @@
+[
+  {
+    "id": "01-01",
+    "group": "01_validation",
+    "test": "Non-numeric menu",
+    "input": "abc",
+    "expected": "ERROR: Invalid number.",
+    "actual": "ERROR: Invalid number.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-02",
+    "group": "01_validation",
+    "test": "Out-of-range menu",
+    "input": "99",
+    "expected": "Invalid menu choice.",
+    "actual": "Invalid menu choice.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-03",
+    "group": "01_validation",
+    "test": "Negative request ID",
+    "input": "1 | -5 | Alex | Desk | 30",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-04",
+    "group": "01_validation",
+    "test": "Zero assembly time",
+    "input": "1 | 201 | Alex | Desk | 0",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-05",
+    "group": "01_validation",
+    "test": "Time above 1440",
+    "input": "1 | 201 | Alex | Desk | 1441",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-06",
+    "group": "01_validation",
+    "test": "Whitespace-only customer",
+    "input": "1 | 201 |     | Desk | 30",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-07",
+    "group": "01_validation",
+    "test": "Add request 201",
+    "input": "1 | 201 | Alex | Desk | 1",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-08",
+    "group": "01_validation",
+    "test": "Duplicate request ID",
+    "input": "1 | 201 | Alex | Desk | 30",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-09",
+    "group": "01_validation",
+    "test": "Upper valid time",
+    "input": "1 | 202 | Alex | Desk | 1440",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "01-10",
+    "group": "01_validation",
+    "test": "Count unchanged by failures",
+    "input": "20",
+    "expected": "Total requests: 2\nWaiting requests: 2\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "actual": "Total requests: 2\nWaiting requests: 2\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "02-01",
+    "group": "02_requests_sort",
+    "test": "Add request 102",
+    "input": "1 | 102 | Alex | Desk | 60",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "02-02",
+    "group": "02_requests_sort",
+    "test": "Add request 101",
+    "input": "1 | 101 | Sam | Chair | 30",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "02-03",
+    "group": "02_requests_sort",
+    "test": "Add request 103",
+    "input": "1 | 103 | Lee | Wardrobe | 45",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "02-04",
+    "group": "02_requests_sort",
+    "test": "Search existing request",
+    "input": "3 | 102",
+    "expected": "ID: 102 | Customer: Alex | Furniture: Desk | Time: 60 min | Status: PENDING",
+    "actual": "ID: 102 | Customer: Alex | Furniture: Desk | Time: 60 min | Status: PENDING",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "02-05",
+    "group": "02_requests_sort",
+    "test": "Search missing request",
+    "input": "3 | 999",
+    "expected": "Request not found.",
+    "actual": "Request not found.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "02-06",
+    "group": "02_requests_sort",
+    "test": "Update request",
+    "input": "2 | 102 | Alex | Desk | 45",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "02-07",
+    "group": "02_requests_sort",
+    "test": "Sort by time then ID",
+    "input": "19",
+    "expected": "ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: PENDING\nID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING\nID: 103 | Customer: Lee | Furniture: Wardrobe | Time: 45 min | Status: PENDING",
+    "actual": "ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: PENDING\nID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING\nID: 103 | Customer: Lee | Furniture: Wardrobe | Time: 45 min | Status: PENDING",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "02-08",
+    "group": "02_requests_sort",
+    "test": "FIFO unaffected by sorting",
+    "input": "13",
+    "expected": "102\n101\n103",
+    "actual": "102\n101\n103",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "02-09",
+    "group": "02_requests_sort",
+    "test": "View front request",
+    "input": "14",
+    "expected": "ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING",
+    "actual": "ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "03-01",
+    "group": "03_bst",
+    "test": "Add request 300",
+    "input": "1 | 300 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "03-02",
+    "group": "03_bst",
+    "test": "Add request 200",
+    "input": "1 | 200 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "03-03",
+    "group": "03_bst",
+    "test": "Add request 400",
+    "input": "1 | 400 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "03-04",
+    "group": "03_bst",
+    "test": "Add request 350",
+    "input": "1 | 350 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "03-05",
+    "group": "03_bst",
+    "test": "Add request 500",
+    "input": "1 | 500 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "03-06",
+    "group": "03_bst",
+    "test": "Preorder before deletion",
+    "input": "7",
+    "expected": "ID: 300 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",
+    "actual": "ID: 300 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "03-07",
+    "group": "03_bst",
+    "test": "Reject pending deletion",
+    "input": "5 | 300",
+    "expected": "ERROR: Cancel the pending request before deleting it.",
+    "actual": "ERROR: Cancel the pending request before deleting it.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "03-08",
+    "group": "03_bst",
+    "test": "Cancel request 300",
+    "input": "4 | 300",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "03-09",
+    "group": "03_bst",
+    "test": "Delete request 300",
+    "input": "5 | 300",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "03-10",
+    "group": "03_bst",
+    "test": "Preorder after two-child deletion",
+    "input": "7",
+    "expected": "ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",
+    "actual": "ID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "03-11",
+    "group": "03_bst",
+    "test": "Inorder after deletion",
+    "input": "6",
+    "expected": "ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",
+    "actual": "ID: 200 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 350 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 400 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING\nID: 500 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "03-12",
+    "group": "03_bst",
+    "test": "Deleted key absent",
+    "input": "3 | 300",
+    "expected": "Request not found.",
+    "actual": "Request not found.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "03-13",
+    "group": "03_bst",
+    "test": "Queue after deletion",
+    "input": "13",
+    "expected": "200\n400\n350\n500",
+    "actual": "200\n400\n350\n500",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "04-01",
+    "group": "04_components",
+    "test": "Add request 201",
+    "input": "1 | 201 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "04-02",
+    "group": "04_components",
+    "test": "Reject negative available quantity",
+    "input": "8 | 201 | 1 | Legs | 4 | -1",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-03",
+    "group": "04_components",
+    "test": "Add component 201/1",
+    "input": "8 | 201 | 1 | Legs | 4 | 4",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-04",
+    "group": "04_components",
+    "test": "Reject duplicate composite key",
+    "input": "8 | 201 | 1 | Legs | 4 | 4",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-05",
+    "group": "04_components",
+    "test": "Add component 201/2",
+    "input": "8 | 201 | 2 | Screws | 8 | 6",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-06",
+    "group": "04_components",
+    "test": "Update component",
+    "input": "9 | 201 | 2 | Screws | 8 | 8",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-07",
+    "group": "04_components",
+    "test": "Find updated component",
+    "input": "11 | 201 | 2",
+    "expected": "Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8",
+    "actual": "Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-08",
+    "group": "04_components",
+    "test": "Remove component",
+    "input": "10 | 201 | 1",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-09",
+    "group": "04_components",
+    "test": "Removed component not found",
+    "input": "11 | 201 | 1",
+    "expected": "Component not found.",
+    "actual": "Component not found.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-10",
+    "group": "04_components",
+    "test": "Traverse remaining components",
+    "input": "12 | 201",
+    "expected": "Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8",
+    "actual": "Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "04-11",
+    "group": "04_components",
+    "test": "Reject zero required quantity",
+    "input": "8 | 201 | 3 | Nails | 0 | 0",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "04-12",
+    "group": "04_components",
+    "test": "Reject absent request component",
+    "input": "8 | 999 | 1 | Legs | 4 | 4",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "04-13",
+    "group": "04_components",
+    "test": "Reject missing component removal",
+    "input": "10 | 201 | 99",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "05-01",
+    "group": "05_readiness_fifo",
+    "test": "Add request 102",
+    "input": "1 | 102 | Alex | Desk | 50",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "05-02",
+    "group": "05_readiness_fifo",
+    "test": "Add request 101",
+    "input": "1 | 101 | Sam | Chair | 30",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "05-03",
+    "group": "05_readiness_fifo",
+    "test": "Add component 102/1",
+    "input": "8 | 102 | 1 | Legs | 4 | 4",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "05-04",
+    "group": "05_readiness_fifo",
+    "test": "Add component 102/2",
+    "input": "8 | 102 | 2 | Screws | 8 | 6",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "05-05",
+    "group": "05_readiness_fifo",
+    "test": "Add component 101/1",
+    "input": "8 | 101 | 1 | Seat | 1 | 1",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "05-06",
+    "group": "05_readiness_fifo",
+    "test": "Block FIFO front with shortage",
+    "input": "15",
+    "expected": "Cannot complete: queue empty or first request not ready.",
+    "actual": "Cannot complete: queue empty or first request not ready.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "05-07",
+    "group": "05_readiness_fifo",
+    "test": "Queue unchanged after refusal",
+    "input": "13",
+    "expected": "102\n101",
+    "actual": "102\n101",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "05-08",
+    "group": "05_readiness_fifo",
+    "test": "Replenish front request",
+    "input": "9 | 102 | 2 | Screws | 8 | 8",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "05-09",
+    "group": "05_readiness_fifo",
+    "test": "Complete FIFO request 102",
+    "input": "15",
+    "expected": "Completed request: 102",
+    "actual": "Completed request: 102",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "05-10",
+    "group": "05_readiness_fifo",
+    "test": "Complete FIFO request 101",
+    "input": "15",
+    "expected": "Completed request: 101",
+    "actual": "Completed request: 101",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "05-11",
+    "group": "05_readiness_fifo",
+    "test": "History is LIFO",
+    "input": "16",
+    "expected": "101\n102",
+    "actual": "101\n102",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "05-12",
+    "group": "05_readiness_fifo",
+    "test": "Latest completed request",
+    "input": "17",
+    "expected": "ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED",
+    "actual": "ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "05-13",
+    "group": "05_readiness_fifo",
+    "test": "Queue drained",
+    "input": "13",
+    "expected": "EMPTY",
+    "actual": "EMPTY",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "05-14",
+    "group": "05_readiness_fifo",
+    "test": "Integrated state",
+    "input": "20",
+    "expected": "Total requests: 2\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 2\nRegistered components: 3",
+    "actual": "Total requests: 2\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 2\nRegistered components: 3",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-01",
+    "group": "06_history_cleanup",
+    "test": "Add request 102",
+    "input": "1 | 102 | Alex | Desk | 50",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "06-02",
+    "group": "06_history_cleanup",
+    "test": "Add request 101",
+    "input": "1 | 101 | Sam | Chair | 30",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "06-03",
+    "group": "06_history_cleanup",
+    "test": "Add component 102/1",
+    "input": "8 | 102 | 1 | Legs | 4 | 4",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "06-04",
+    "group": "06_history_cleanup",
+    "test": "Add component 101/1",
+    "input": "8 | 101 | 1 | Legs | 4 | 4",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "06-05",
+    "group": "06_history_cleanup",
+    "test": "Complete FIFO request 102",
+    "input": "15",
+    "expected": "Completed request: 102",
+    "actual": "Completed request: 102",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "06-06",
+    "group": "06_history_cleanup",
+    "test": "Complete FIFO request 101",
+    "input": "15",
+    "expected": "Completed request: 101",
+    "actual": "Completed request: 101",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "06-07",
+    "group": "06_history_cleanup",
+    "test": "Reject edit after completion",
+    "input": "2 | 102 | Alex | Desk | 60",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-08",
+    "group": "06_history_cleanup",
+    "test": "Reject component edit after completion",
+    "input": "9 | 102 | 1 | Legs | 4 | 9",
+    "expected": "ERROR: Check ID, values and status.",
+    "actual": "ERROR: Check ID, values and status.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "06-09",
+    "group": "06_history_cleanup",
+    "test": "Delete request 102",
+    "input": "5 | 102",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-10",
+    "group": "06_history_cleanup",
+    "test": "Remove non-top history ID",
+    "input": "16",
+    "expected": "101",
+    "actual": "101",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-11",
+    "group": "06_history_cleanup",
+    "test": "Deleted components absent",
+    "input": "12 | 102",
+    "expected": "EMPTY",
+    "actual": "EMPTY",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-12",
+    "group": "06_history_cleanup",
+    "test": "Pop latest history",
+    "input": "18",
+    "expected": "Removed history entry: 101",
+    "actual": "Removed history entry: 101",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-13",
+    "group": "06_history_cleanup",
+    "test": "Popped request remains completed",
+    "input": "3 | 101",
+    "expected": "ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED",
+    "actual": "ID: 101 | Customer: Sam | Furniture: Chair | Time: 30 min | Status: COMPLETED",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-14",
+    "group": "06_history_cleanup",
+    "test": "Empty history",
+    "input": "16",
+    "expected": "EMPTY",
+    "actual": "EMPTY",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-15",
+    "group": "06_history_cleanup",
+    "test": "Counts after cleanup",
+    "input": "20",
+    "expected": "Total requests: 1\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 0 (EMPTY)\nRegistered components: 1",
+    "actual": "Total requests: 1\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 0 (EMPTY)\nRegistered components: 1",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "06-16",
+    "group": "06_history_cleanup",
+    "test": "Delete request 101",
+    "input": "5 | 101",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "06-17",
+    "group": "06_history_cleanup",
+    "test": "All structures empty",
+    "input": "20",
+    "expected": "Total requests: 0 (EMPTY)\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "actual": "Total requests: 0 (EMPTY)\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-01",
+    "group": "07_queue_cancel",
+    "test": "Add request 201",
+    "input": "1 | 201 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "07-02",
+    "group": "07_queue_cancel",
+    "test": "Add request 250",
+    "input": "1 | 250 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "07-03",
+    "group": "07_queue_cancel",
+    "test": "Add request 400",
+    "input": "1 | 400 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "07-04",
+    "group": "07_queue_cancel",
+    "test": "Add request 350",
+    "input": "1 | 350 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "07-05",
+    "group": "07_queue_cancel",
+    "test": "Add request 500",
+    "input": "1 | 500 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "07-06",
+    "group": "07_queue_cancel",
+    "test": "Add component 250/1",
+    "input": "8 | 250 | 1 | Legs | 4 | 4",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "07-07",
+    "group": "07_queue_cancel",
+    "test": "Cancel request 250",
+    "input": "4 | 250",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-08",
+    "group": "07_queue_cancel",
+    "test": "Middle removal preserves FIFO",
+    "input": "13",
+    "expected": "201\n400\n350\n500",
+    "actual": "201\n400\n350\n500",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-09",
+    "group": "07_queue_cancel",
+    "test": "Cancel request 500",
+    "input": "4 | 500",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-10",
+    "group": "07_queue_cancel",
+    "test": "Rear removal preserves FIFO",
+    "input": "13",
+    "expected": "201\n400\n350",
+    "actual": "201\n400\n350",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-11",
+    "group": "07_queue_cancel",
+    "test": "Add request 600",
+    "input": "1 | 600 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-12",
+    "group": "07_queue_cancel",
+    "test": "Enqueue after rear removal",
+    "input": "13",
+    "expected": "201\n400\n350\n600",
+    "actual": "201\n400\n350\n600",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-13",
+    "group": "07_queue_cancel",
+    "test": "Cancelled status",
+    "input": "3 | 250",
+    "expected": "ID: 250 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: CANCELLED",
+    "actual": "ID: 250 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: CANCELLED",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-14",
+    "group": "07_queue_cancel",
+    "test": "Delete request 250",
+    "input": "5 | 250",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "07-15",
+    "group": "07_queue_cancel",
+    "test": "Cancelled request components removed",
+    "input": "12 | 250",
+    "expected": "EMPTY",
+    "actual": "EMPTY",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "07-16",
+    "group": "07_queue_cancel",
+    "test": "Final counts",
+    "input": "20",
+    "expected": "Total requests: 5\nWaiting requests: 4\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "actual": "Total requests: 5\nWaiting requests: 4\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-01",
+    "group": "08_empty_single",
+    "test": "Empty BST",
+    "input": "6",
+    "expected": "EMPTY",
+    "actual": "EMPTY",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-02",
+    "group": "08_empty_single",
+    "test": "Empty preorder",
+    "input": "7",
+    "expected": "EMPTY",
+    "actual": "EMPTY",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-03",
+    "group": "08_empty_single",
+    "test": "Empty sort",
+    "input": "19",
+    "expected": "EMPTY",
+    "actual": "EMPTY",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-04",
+    "group": "08_empty_single",
+    "test": "Empty front",
+    "input": "14",
+    "expected": "No waiting requests.",
+    "actual": "No waiting requests.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-05",
+    "group": "08_empty_single",
+    "test": "Empty completion",
+    "input": "15",
+    "expected": "Cannot complete: queue empty or first request not ready.",
+    "actual": "Cannot complete: queue empty or first request not ready.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-06",
+    "group": "08_empty_single",
+    "test": "Empty peek",
+    "input": "17",
+    "expected": "Completion history is empty.",
+    "actual": "Completion history is empty.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-07",
+    "group": "08_empty_single",
+    "test": "Empty pop",
+    "input": "18",
+    "expected": "Completion history is empty.",
+    "actual": "Completion history is empty.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-08",
+    "group": "08_empty_single",
+    "test": "Missing deletion",
+    "input": "5 | 999",
+    "expected": "Request not found.",
+    "actual": "Request not found.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-09",
+    "group": "08_empty_single",
+    "test": "Add request 1",
+    "input": "1 | 1 | Alex | Desk | 1",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-10",
+    "group": "08_empty_single",
+    "test": "No component means not ready",
+    "input": "15",
+    "expected": "Cannot complete: queue empty or first request not ready.",
+    "actual": "Cannot complete: queue empty or first request not ready.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-11",
+    "group": "08_empty_single",
+    "test": "Add component 1/1",
+    "input": "8 | 1 | 1 | Seat | 1 | 1",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-12",
+    "group": "08_empty_single",
+    "test": "Complete FIFO request 1",
+    "input": "15",
+    "expected": "Completed request: 1",
+    "actual": "Completed request: 1",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-13",
+    "group": "08_empty_single",
+    "test": "Single node queue drained",
+    "input": "13",
+    "expected": "EMPTY",
+    "actual": "EMPTY",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-14",
+    "group": "08_empty_single",
+    "test": "Single node stack pop",
+    "input": "18",
+    "expected": "Removed history entry: 1",
+    "actual": "Removed history entry: 1",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-15",
+    "group": "08_empty_single",
+    "test": "Delete request 1",
+    "input": "5 | 1",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-16",
+    "group": "08_empty_single",
+    "test": "Root and all structures empty",
+    "input": "20",
+    "expected": "Total requests: 0 (EMPTY)\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "actual": "Total requests: 0 (EMPTY)\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "outcome": "PASS",
+    "evidence": true
+  },
+  {
+    "id": "08-17",
+    "group": "08_empty_single",
+    "test": "Add request 2",
+    "input": "1 | 2 | Alex | Desk | 40",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-18",
+    "group": "08_empty_single",
+    "test": "Queue reusable after empty",
+    "input": "14",
+    "expected": "ID: 2 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",
+    "actual": "ID: 2 | Customer: Alex | Furniture: Desk | Time: 40 min | Status: PENDING",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-19",
+    "group": "08_empty_single",
+    "test": "Cancel request 2",
+    "input": "4 | 2",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-20",
+    "group": "08_empty_single",
+    "test": "Delete request 2",
+    "input": "5 | 2",
+    "expected": "OK: Operation successful.",
+    "actual": "OK: Operation successful.",
+    "outcome": "PASS",
+    "evidence": false
+  },
+  {
+    "id": "08-21",
+    "group": "08_empty_single",
+    "test": "Clean exit state",
+    "input": "20",
+    "expected": "Total requests: 0 (EMPTY)\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "actual": "Total requests: 0 (EMPTY)\nWaiting requests: 0 (EMPTY)\nCompletion history entries: 0 (EMPTY)\nRegistered components: 0 (EMPTY)",
+    "outcome": "PASS",
+    "evidence": false
+  }
+]
