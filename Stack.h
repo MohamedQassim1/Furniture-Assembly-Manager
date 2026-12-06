@@ -2,10 +2,16 @@
 #include <ostream>
 
 class Stack {
-private:
     struct Node { int id; Node* next; };
     Node* topNode = nullptr;
     int count = 0;
+
+    void unlink(Node* p, Node* prev) {
+        if (prev) prev->next = p->next;
+        else topNode = p->next;
+        delete p;
+        --count;
+    }
 
 public:
     Stack() = default;
@@ -13,25 +19,19 @@ public:
     Stack& operator=(const Stack&) = delete;
 
     ~Stack() {
-        int id;
-        while (pop(id)) {}
+        while (topNode) unlink(topNode, nullptr);
     }
 
     bool push(int id) {
         if (id <= 0) return false;
-        Node* node = new Node{id, topNode};
-        topNode = node;
+        topNode = new Node{id, topNode};
         ++count;
         return true;
     }
 
     bool pop(int& out) {
-        if (!topNode) return false;
-        Node* temp = topNode;
-        out = temp->id;
-        topNode = temp->next;
-        delete temp;
-        --count;
+        if (!peek(out)) return false;
+        unlink(topNode, nullptr);
         return true;
     }
 
@@ -43,20 +43,15 @@ public:
 
     // Remove by ID (LIFO preserved)
     bool remove(int id) {
-        if (!topNode) return false;
-        if (topNode->id == id) {
-            int removed;
-            return pop(removed);
+        Node* prev = nullptr;
+        for (Node* p = topNode; p; p = p->next) {
+            if (p->id == id) {
+                unlink(p, prev);
+                return true;
+            }
+            prev = p;
         }
-        Node* current = topNode;
-        while (current->next && current->next->id != id)
-            current = current->next;
-        if (!current->next) return false;
-        Node* temp = current->next;
-        current->next = temp->next;
-        delete temp;
-        --count;
-        return true;
+        return false;
     }
 
     bool isEmpty() const { return topNode == nullptr; }

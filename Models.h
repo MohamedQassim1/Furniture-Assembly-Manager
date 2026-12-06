@@ -45,13 +45,16 @@ inline void printComponent(const Component& c, std::ostream& out) {
 inline std::string trimName(const std::string& name) {
     std::size_t first = name.find_first_not_of(" \t\r\n\f\v");
     if (first == std::string::npos) return "";
-    std::size_t last = name.find_last_not_of(" \t\r\n\f\v");
-    return name.substr(first, last - first + 1);
+    return name.substr(first, name.find_last_not_of(" \t\r\n\f\v") - first + 1);
+}
+
+inline bool validName(const std::string& name) {
+    return !name.empty() && name.size() <= 100;
 }
 
 inline bool validComponentFields(const Component& c) {
     return c.requestId > 0 && c.componentId > 0 &&
-           !c.name.empty() && c.name.size() <= 100 &&
+           validName(c.name) &&
            c.requiredQuantity >= 1 && c.requiredQuantity <= 10000 &&
            c.availableQuantity >= 0 && c.availableQuantity <= 10000;
 }

@@ -9,16 +9,15 @@
 #include <stdexcept>
 
 class AssemblySystem {
-private:
     BST requests;
     Queue pending;
     Stack completed;
     LinkedList components;
 
-    static bool validRequest(const Request& r) {
-        return r.id > 0 && !r.customerName.empty() &&
-               r.customerName.size() <= 100 && !r.furnitureName.empty() &&
-               r.furnitureName.size() <= 100 &&
+    static bool prepareRequest(Request& r) {
+        r.customerName = trimName(r.customerName);
+        r.furnitureName = trimName(r.furnitureName);
+        return r.id > 0 && validName(r.customerName) && validName(r.furnitureName) &&
                r.estimatedMinutes >= 1 && r.estimatedMinutes <= 1440;
     }
 
@@ -31,23 +30,21 @@ private:
         return requests.search(id, r) && r.status == Status::Pending;
     }
 
+    static void printCount(const char* label, int n, std::ostream& out) {
+        out << label << n << (n == 0 ? " (EMPTY)" : "") << '\n';
+    }
+
 public:
-    bool addRequest(const Request& request) {
-        Request r = request;
-        r.customerName = trimName(r.customerName);
-        r.furnitureName = trimName(r.furnitureName);
-        if (!validRequest(r) || r.status != Status::Pending) return false;
+    bool addRequest(Request r) {
+        if (!prepareRequest(r) || r.status != Status::Pending) return false;
         if (!requests.insert(r)) return false;
         require(pending.enqueue(r.id));
         return true;
     }
 
     // Preserve queue position
-    bool updateRequest(const Request& request) {
-        Request r = request;
-        r.customerName = trimName(r.customerName);
-        r.furnitureName = trimName(r.furnitureName);
-        if (!validRequest(r) || !isPending(r.id)) return false;
+    bool updateRequest(Request r) {
+        if (!prepareRequest(r) || !isPending(r.id)) return false;
         r.status = Status::Pending;
         return requests.update(r);
     }
@@ -140,9 +137,9 @@ public:
     }
 
     void showSummary(std::ostream& out) const {
-        out << "Total requests: " << requests.size() << (requests.isEmpty() ? " (EMPTY)" : "") << '\n'
-            << "Waiting requests: " << pending.size() << (pending.isEmpty() ? " (EMPTY)" : "") << '\n'
-            << "Completion history entries: " << completed.size() << (completed.isEmpty() ? " (EMPTY)" : "") << '\n'
-            << "Registered components: " << components.size() << (components.isEmpty() ? " (EMPTY)" : "") << '\n';
+        printCount("Total requests: ", requests.size(), out);
+        printCount("Waiting requests: ", pending.size(), out);
+        printCount("Completion history entries: ", completed.size(), out);
+        printCount("Registered components: ", components.size(), out);
     }
 };

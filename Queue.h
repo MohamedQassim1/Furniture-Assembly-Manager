@@ -2,11 +2,18 @@
 #include <ostream>
 
 class Queue {
-private:
     struct Node { int id; Node* next; };
     Node* frontNode = nullptr;
     Node* rearNode = nullptr;
     int count = 0;
+
+    void unlink(Node* p, Node* prev) {
+        if (prev) prev->next = p->next;
+        else frontNode = p->next;
+        if (p == rearNode) rearNode = prev;
+        delete p;
+        --count;
+    }
 
 public:
     Queue() = default;
@@ -14,8 +21,7 @@ public:
     Queue& operator=(const Queue&) = delete;
 
     ~Queue() {
-        int id;
-        while (dequeue(id)) {}
+        while (frontNode) unlink(frontNode, nullptr);
     }
 
     bool enqueue(int id) {
@@ -29,14 +35,8 @@ public:
     }
 
     bool dequeue(int& out) {
-        if (!frontNode) return false;
-        Node* temp = frontNode;
-        out = temp->id;
-        frontNode = temp->next;
-        // Reset rear when empty
-        if (!frontNode) rearNode = nullptr;
-        delete temp;
-        --count;
+        if (!front(out)) return false;
+        unlink(frontNode, nullptr);
         return true;
     }
 
@@ -48,20 +48,15 @@ public:
 
     // Remove by ID (FIFO preserved)
     bool remove(int id) {
-        if (!frontNode) return false;
-        if (frontNode->id == id) {
-            int removed;
-            return dequeue(removed);
+        Node* prev = nullptr;
+        for (Node* p = frontNode; p; p = p->next) {
+            if (p->id == id) {
+                unlink(p, prev);
+                return true;
+            }
+            prev = p;
         }
-        Node* p = frontNode;
-        while (p->next && p->next->id != id) p = p->next;
-        if (!p->next) return false;
-        Node* temp = p->next;
-        p->next = temp->next;
-        if (temp == rearNode) rearNode = p;
-        delete temp;
-        --count;
-        return true;
+        return false;
     }
 
     bool isEmpty() const { return frontNode == nullptr; }

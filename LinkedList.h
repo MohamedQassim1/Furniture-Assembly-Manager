@@ -2,10 +2,16 @@
 #include "Models.h"
 
 class LinkedList {
-private:
     struct Node { Component data; Node* next; };
     Node* head = nullptr;
     int count = 0;
+
+    void unlink(Node* p, Node* prev) {
+        if (prev) prev->next = p->next;
+        else head = p->next;
+        delete p;
+        --count;
+    }
 
     // Composite key: request ID + component ID
     Node* find(int requestId, int componentId) const {
@@ -21,38 +27,27 @@ public:
     LinkedList& operator=(const LinkedList&) = delete;
 
     ~LinkedList() {
-        while (head) {
-            Node* temp = head;
-            head = head->next;
-            delete temp;
-        }
+        while (head) unlink(head, nullptr);
     }
 
-    bool insert(const Component& component) {
-        Component c = component;
+    bool insert(Component c) {
         c.name = trimName(c.name);
         if (!validComponentFields(c)) return false;
-        if (find(component.requestId, component.componentId)) return false;
-        Node* node = new Node{c, head};
-        head = node;
+        if (find(c.requestId, c.componentId)) return false;
+        head = new Node{c, head};
         ++count;
         return true;
     }
 
     bool remove(int requestId, int componentId) {
-        Node* p = head;
         Node* prev = nullptr;
-        while (p) {
+        for (Node* p = head; p; p = p->next) {
             if (p->data.requestId == requestId &&
                 p->data.componentId == componentId) {
-                if (prev) prev->next = p->next;
-                else head = p->next;
-                delete p;
-                --count;
+                unlink(p, prev);
                 return true;
             }
             prev = p;
-            p = p->next;
         }
         return false;
     }
@@ -64,11 +59,10 @@ public:
         return true;
     }
 
-    bool update(const Component& component) {
-        Component c = component;
+    bool update(Component c) {
         c.name = trimName(c.name);
         if (!validComponentFields(c)) return false;
-        Node* p = find(component.requestId, component.componentId);
+        Node* p = find(c.requestId, c.componentId);
         if (!p) return false;
         p->data = c;
         return true;
@@ -80,18 +74,12 @@ public:
         Node* p = head;
         Node* prev = nullptr;
         while (p) {
+            Node* next = p->next;
             if (p->data.requestId == requestId) {
-                Node* temp = p;
-                p = p->next;
-                if (prev) prev->next = p;
-                else head = p;
-                delete temp;
-                --count;
+                unlink(p, prev);
                 ++removed;
-            } else {
-                prev = p;
-                p = p->next;
-            }
+            } else prev = p;
+            p = next;
         }
         return removed;
     }

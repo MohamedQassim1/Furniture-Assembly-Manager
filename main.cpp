@@ -71,11 +71,9 @@ int main() try {
         Component c{};
         int id, componentId;
         switch (choice) {
-            case 1:
-                if (readRequest(r)) result(system.addRequest(r));
-                break;
-            case 2:
-                if (readRequest(r)) result(system.updateRequest(r));
+            case 1: case 2:
+                if (readRequest(r))
+                    result(choice == 1 ? system.addRequest(r) : system.updateRequest(r));
                 break;
             case 3:
                 if (readInt("Request ID: ", id)) {
@@ -97,19 +95,14 @@ int main() try {
                 break;
             case 6: system.showRequests(cout); break;
             case 7: system.showPreorder(cout); break;
-            case 8:
-                if (readComponent(c)) result(system.addComponent(c));
+            case 8: case 9:
+                if (readComponent(c))
+                    result(choice == 8 ? system.addComponent(c) : system.updateComponent(c));
                 break;
-            case 9:
-                if (readComponent(c)) result(system.updateComponent(c));
-                break;
-            case 10:
-                if (readInt("Request ID: ", id) && readInt("Component ID: ", componentId))
-                    result(system.removeComponent(id, componentId));
-                break;
-            case 11:
+            case 10: case 11:
                 if (readInt("Request ID: ", id) && readInt("Component ID: ", componentId)) {
-                    if (system.searchComponent(id, componentId, c)) printComponent(c, cout);
+                    if (choice == 10) result(system.removeComponent(id, componentId));
+                    else if (system.searchComponent(id, componentId, c)) printComponent(c, cout);
                     else cout << "Component not found.\n";
                 }
                 break;
@@ -117,19 +110,16 @@ int main() try {
                 if (readInt("Request ID: ", id)) system.showComponents(id, cout);
                 break;
             case 13: system.showPending(cout); break;
-            case 14:
-                if (system.peekNext(id) && system.searchRequest(id, r)) printRequest(r, cout);
-                else cout << "No waiting requests.\n";
+            case 14: case 17:
+                if ((choice == 14 ? system.peekNext(id) : system.peekLatestCompletion(id))
+                    && system.searchRequest(id, r)) printRequest(r, cout);
+                else cout << (choice == 14 ? "No waiting requests.\n" : "Completion history is empty.\n");
                 break;
             case 15:
                 if (system.completeNext(id)) cout << "Completed request: " << id << '\n';
                 else cout << "Cannot complete: queue empty or first request not ready.\n";
                 break;
             case 16: system.showHistory(cout); break;
-            case 17:
-                if (system.peekLatestCompletion(id) && system.searchRequest(id, r)) printRequest(r, cout);
-                else cout << "Completion history is empty.\n";
-                break;
             case 18:
                 if (system.popCompletionHistory(id)) cout << "Removed history entry: " << id << '\n';
                 else cout << "Completion history is empty.\n";
