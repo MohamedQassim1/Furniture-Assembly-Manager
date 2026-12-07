@@ -50,3 +50,6 @@ int main() {
 }
 
 Combined study copy: clean GCC build; 113/113 checks and identical full outputs. Compile separately, never alongside main.cpp.
+
+FRESH QA ADDENDUM | 7 December 2026
+The historical fingerprint above was independently reproduced using its documented algorithm. The revised runner prints current adjacent-source SHA-256 (5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6) and executable SHA-256 separately. Fresh GCC and Clang strict builds, GCC 113/113 checks, Clang 113/113 checks, Clang ASan/UBSan with leak detection 113/113 checks, and all-in-one GCC 113/113 passed. The direct module assertions printed above were rerun with GCC strict C++17 and Clang ASan/UBSan with leak detection: PASS. All 18 generated input/output/CSV/JSON files match the historical GitHub blobs. Execution_Summary.txt is the fresh log; nine fresh Linux terminal captures replace the old external screenshots. The report's embedded evidence remains unchanged.

@@ -1,5 +1,6 @@
 CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 01_validation
-Executed C++ program / source fingerprint 63e5b14 / final-version
+Executed C++ program / binary SHA-256: ff55d34624f3d60dbe1868c228a49acfda16684f0e8c4c62047363ab9232b457
+Adjacent source SHA-256: 5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6 (not proof of binary provenance)
 Selected captured outputs; repeated menus and setup steps omitted.
 
 [PASS] Non-numeric menu  |  Input: abc
@@ -28,7 +29,8 @@ Registered components: 0 (EMPTY)
 
 10/10 checks passed; exit code 0.
 CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 02_requests_sort
-Executed C++ program / source fingerprint 63e5b14 / final-version
+Executed C++ program / binary SHA-256: ff55d34624f3d60dbe1868c228a49acfda16684f0e8c4c62047363ab9232b457
+Adjacent source SHA-256: 5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6 (not proof of binary provenance)
 Selected captured outputs; repeated menus and setup steps omitted.
 
 [PASS] Search existing request  |  Input: 3 | 102
@@ -50,7 +52,8 @@ ID: 102 | Customer: Alex | Furniture: Desk | Time: 45 min | Status: PENDING
 
 9/9 checks passed; exit code 0.
 CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 03_bst
-Executed C++ program / source fingerprint 63e5b14 / final-version
+Executed C++ program / binary SHA-256: ff55d34624f3d60dbe1868c228a49acfda16684f0e8c4c62047363ab9232b457
+Adjacent source SHA-256: 5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6 (not proof of binary provenance)
 Selected captured outputs; repeated menus and setup steps omitted.
 
 [PASS] Preorder before deletion  |  Input: 7
@@ -71,7 +74,8 @@ Request not found.
 
 13/13 checks passed; exit code 0.
 CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 04_components
-Executed C++ program / source fingerprint 63e5b14 / final-version
+Executed C++ program / binary SHA-256: ff55d34624f3d60dbe1868c228a49acfda16684f0e8c4c62047363ab9232b457
+Adjacent source SHA-256: 5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6 (not proof of binary provenance)
 Selected captured outputs; repeated menus and setup steps omitted.
 
 [PASS] Reject negative available quantity  |  Input: 8 | 201 | 1 | Legs | 4 | -1
@@ -95,7 +99,8 @@ Request: 201 | Component: 2 | Name: Screws | Required: 8 | Available: 8
 
 13/13 checks passed; exit code 0.
 CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 05_readiness_fifo
-Executed C++ program / source fingerprint 63e5b14 / final-version
+Executed C++ program / binary SHA-256: ff55d34624f3d60dbe1868c228a49acfda16684f0e8c4c62047363ab9232b457
+Adjacent source SHA-256: 5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6 (not proof of binary provenance)
 Selected captured outputs; repeated menus and setup steps omitted.
 
 [PASS] Block FIFO front with shortage  |  Input: 15
@@ -124,7 +129,8 @@ Registered components: 3
 
 14/14 checks passed; exit code 0.
 CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 06_history_cleanup
-Executed C++ program / source fingerprint 63e5b14 / final-version
+Executed C++ program / binary SHA-256: ff55d34624f3d60dbe1868c228a49acfda16684f0e8c4c62047363ab9232b457
+Adjacent source SHA-256: 5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6 (not proof of binary provenance)
 Selected captured outputs; repeated menus and setup steps omitted.
 
 [PASS] Reject edit after completion  |  Input: 2 | 102 | Alex | Desk | 60
@@ -154,7 +160,8 @@ Registered components: 0 (EMPTY)
 
 17/17 checks passed; exit code 0.
 CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 07_queue_cancel
-Executed C++ program / source fingerprint 63e5b14 / final-version
+Executed C++ program / binary SHA-256: ff55d34624f3d60dbe1868c228a49acfda16684f0e8c4c62047363ab9232b457
+Adjacent source SHA-256: 5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6 (not proof of binary provenance)
 Selected captured outputs; repeated menus and setup steps omitted.
 
 [PASS] Cancel request 250  |  Input: 4 | 250
@@ -189,7 +196,8 @@ Registered components: 0 (EMPTY)
 
 16/16 checks passed; exit code 0.
 CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | 08_empty_single
-Executed C++ program / source fingerprint 63e5b14 / final-version
+Executed C++ program / binary SHA-256: ff55d34624f3d60dbe1868c228a49acfda16684f0e8c4c62047363ab9232b457
+Adjacent source SHA-256: 5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6 (not proof of binary provenance)
 Selected captured outputs; repeated menus and setup steps omitted.
 
 [PASS] Empty front  |  Input: 14

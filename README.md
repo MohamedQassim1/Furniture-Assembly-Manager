@@ -122,6 +122,15 @@ Windows PowerShell after compiling:
 python Tests/run_tests.py "$env:TEMP\Furniture.exe" all "$env:TEMP\furniture-retest"
 ```
 
+
+## Fresh release verification - 7 December 2026
+
+The unchanged 737-line C++ source was freshly tested: GCC and Clang strict C++17 builds, 113/113 console checks, ASan/UBSan with leak detection, direct module assertions and the separately compiled all-in-one study copy passed. All 18 generated input/output/CSV/JSON files exactly match the previous verified results. The nine Screenshots files are fresh Linux terminal captures; the approved report's embedded figures remain historical valid captures. The approved report and test-case PDF are synchronized with the Drive versions for source commit c64c9c7.
+
+`Tests/run_tests.py` prints the dynamically calculated SHA-256 of the adjacent eight source files (sorted filename + NUL + binary SHA-256 digest for each file) and the executable SHA-256 separately. The adjacent-source fingerprint is `5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6`; the earlier `63e5b1467c00526b19425658679959cdadc10ddf090279a35a437fcd18979345` is the verified SHA-256 under the earlier algorithm (sorted filename + NUL + raw bytes + NUL). Neither is a Git commit. The runner does not itself prove that the executable was built from those files; compile the source directly before running tests.
+
+The private repository remains the canonical submission. Evaluator access, official roster confirmation and Windows demonstration-laptop preflight remain pending. No eLearning submission has been made.
+
 ## Team and acknowledgement
 
 The team roster, assigned responsibilities and verified contributions belong in the project report. AI assistance was used in code review, implementation support, testing and document preparation; team members must review the final material and acknowledge assistance according to university policy.
