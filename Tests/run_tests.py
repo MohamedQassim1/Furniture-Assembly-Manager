@@ -55,7 +55,7 @@ def main():
         if out:
             out.mkdir(parents=True,exist_ok=True); (out/(g+'_input.txt')).write_text(data); (out/(g+'_stdout.txt')).write_text(raw)
         print(f'CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | {g}',flush=True)
-        print('Executed C++ program / Linux GCC / main f013ee2')
+        print('Executed C++ program / source fingerprint 63e5b14 / final-version')
         print('Selected captured outputs; repeated menus and setup steps omitted.\n')
         for row in rows:
             if row['evidence']:

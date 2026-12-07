@@ -1,6 +1,6 @@
 # Furniture Assembly Request Manager
 
-CS212 - Data Structures | Project 145 | Team 145 | CRN 7240 | C++17
+CS212 - Data Structures | Project 145 | Team 145 | CRN 7240 | C++17 | Final version
 
 A console application for registering furniture assembly requests, tracking their required components, processing waiting requests in arrival order, and inspecting recent completions. All records are kept in memory during a single run.
 
@@ -55,6 +55,13 @@ Only `main.cpp` needs to be compiled; the implementations are in the included he
 | `LinkedList.h` | Component records, keyed by request ID and component ID |
 | `Sorting.h` | Manual insertion sort by estimated minutes, then ID |
 
+## Implementation notes
+
+- Linked structures use private `unlink` helpers for safe removal and cleanup.
+- `BST::insertNode` uses `Node*&` recursion (O(h) call stack); `printTree` serves both traversals.
+- `prepareRequest`, `validName`, and `printCount` reduce repeated validation and output.
+- Related menu options share input and select their action with a condition.
+
 ## Menu
 
 | Option | Action |
@@ -101,7 +108,7 @@ Cancellation removes a pending ID from the queue. Deletion is allowed only after
 
 ## Tests and evidence
 
-`Report/Report.pdf` contains the project documentation; `Screenshots/` contains terminal evidence; `Tests/` contains the test table, full inputs, outputs and reproducible test script. Baseline source commit: `f013ee2`. The Linux run passed 113/113 response checks in eight test sessions; the Windows console build was also exercised. These are functional checks, not exhaustive guarantees.
+`Report/Report.pdf` contains the project documentation; `Screenshots/` contains terminal evidence; `Tests/` contains the test table, full inputs, outputs and reproducible test script. Source commit: `c64c9c752101b905811683c971c763610b1c6a62`. The final-version source has 737 physical lines (49 fewer than the previous release). GCC and Clang strict C++17 builds passed, as did all 113 response checks, direct module assertions and ASan/UBSan. All captured outputs match the previous version. The revised Windows build must still be checked on the demonstration laptop. These tests are not exhaustive guarantees.
 
 To reproduce on Linux after compiling:
 

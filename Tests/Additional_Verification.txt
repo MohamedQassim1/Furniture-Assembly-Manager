@@ -1,26 +1,52 @@
-CS212 - Furniture Assembly Request Manager / Final technical preflight
-Source baseline: f013ee2c0ec994e46e95a53bfa5492fffbc1004d
-Review date: 4 December 2026
+CS212 | final-version | 6 December 2026
+Source fingerprint: 63e5b1467c00526b19425658679959cdadc10ddf090279a35a437fcd18979345
+Original: 786 lines, 23683 bytes; final: 737 lines, 22110 bytes (49 lines and 1573 bytes removed).
+GCC: clean C++17 -Wall -Wextra -Wpedantic -Werror build.
+Clang: clean C++17 -Wall -Wextra -Wpedantic -Werror build.
+Clang ASan/UBSan: 113/113 PASS with leak detection enabled; no diagnostics.
+All eight input streams, complete stdout, results.json and Test_Cases.csv exactly match the previous verified version.
+Direct module assertions under ASan/UBSan: PASS (empty/invalid cases, head/rear removal, reuse, BST bounded export and all deletion cases, list composite key and adjacent/non-adjacent bulk cleanup, sort ties and null/zero guard).
+Final-version uses recursive BST insertion with a pointer reference, so it now uses O(h) auxiliary call stack; previous iterative insertion used O(1). No additional application features or fixed capacity limits introduced.
+Windows laptop execution of this revised version must still be performed by the team. Finite tests are not a correctness or memory-safety proof.
 
-All eight C++ source blobs matched the GitHub main baseline. No source was edited.
-GCC 14.2.0 (Linux): compiled using C++17, -Wall -Wextra -Wpedantic -Werror.
-Result: 113/113 exact-response checks passed, eight processes exited with code 0 and empty stderr.
-Clang 17.0.0 (Linux): compiled with C++17, -Wall -Wextra -Wpedantic -Werror, -g -O1,
--fsanitize=address,undefined and -fno-omit-frame-pointer.
-Run with ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 and UBSAN_OPTIONS=halt_on_error=1.
-Result: 113/113 exact-response checks passed, eight processes exited with code 0 and empty stderr.
-All eight input streams and captured stdout files matched the original test evidence byte-for-byte in both reruns.
+REPRODUCIBLE DIRECT MODULE TEST
+Save the code below as a temporary .cpp outside the application directory; compile with -I<source-directory> and -std=c++17. It is not part of main.cpp.
 
-These runs repeated the same 113 checks using two builds; they are not 226 distinct cases.
-No sanitizer diagnostics were observed in these executions; this does not prove absence of all bugs or memory errors.
-Windows GCC build and core workflows were previously exercised by the team leader. A fresh checkout on the actual demo laptop is still required.
+#include "AssemblySystem.h"
+#include <cassert>
+#include <sstream>
+#include <iostream>
+int main() {
+    int id = 0;
+    Queue q; Stack s; BST tree; LinkedList list;
+    assert(!q.dequeue(id) && !q.front(id) && !q.remove(9));
+    assert(!q.enqueue(0));
+    assert(q.enqueue(1) && q.enqueue(2) && q.enqueue(3));
+    assert(q.remove(1) && q.front(id) && id == 2);
+    assert(q.remove(3) && q.enqueue(4) && q.size() == 2);
+    assert(q.dequeue(id) && id == 2 && q.dequeue(id) && id == 4 && q.isEmpty());
+    assert(q.enqueue(5) && q.remove(5) && q.enqueue(6) && q.front(id) && id == 6);
+    assert(!s.pop(id) && !s.peek(id) && !s.remove(9) && !s.push(-1));
+    assert(s.push(1) && s.push(2) && s.push(3) && s.remove(2));
+    assert(s.pop(id) && id == 3 && s.pop(id) && id == 1 && s.isEmpty());
+    assert(s.push(4) && s.remove(4) && s.isEmpty());
+    for (int k : {30, 20, 40, 35, 50, 10}) assert(tree.insert({k,"A","Desk",30}));
+    assert(!tree.insert({30,"A","Desk",30}) && !tree.insert({0,"A","Desk",30}));
+    assert(tree.remove(20) && tree.remove(30) && tree.remove(50) && !tree.remove(999));
+    Request a[2]; assert(tree.exportRequests(a,2)==2 && a[0].id==10 && a[1].id==35);
+    assert(tree.exportRequests(nullptr,2)==0 && tree.size()==3);
+    assert(tree.remove(35) && tree.remove(10) && tree.remove(40) && tree.isEmpty());
+    assert(!list.isReady(1));
+    assert(list.insert({1,1," Legs ",4,4}) && list.insert({2,1,"Seat",1,1}));
+    assert(list.insert({1,2,"Screws",8,6}) && !list.insert({1,1,"Legs",4,4}));
+    assert(!list.isReady(1) && list.isReady(2));
+    assert(list.update({1,2,"Screws",8,8}) && list.isReady(1));
+    assert(list.insert({1,3,"Panel",1,1}) && list.removeByRequest(1)==3 && list.size()==1);
+    assert(list.isReady(2) && !list.isReady(1) && list.remove(2,1) && list.isEmpty());
+    Request a2[]={{3,"A","Desk",30},{2,"A","Desk",30},{1,"A","Desk",10}};
+    insertionSortRequests(a2,3); assert(a2[0].id==1 && a2[1].id==2 && a2[2].id==3);
+    insertionSortRequests(nullptr,3); insertionSortRequests(a2,0);
+    std::cout << "Direct module assertions: PASS\n";
+}
 
-Source blob hashes (Git SHA-1):
-fb4e5b9081af432693a583a4501fd4a3034f8c65  AssemblySystem.h
-fe59273e15c5b6f4c9e2ca6f65abafdfd44b639c  BST.h
-c393c5310292535e689396fbc6587a3b8e2bceb0  LinkedList.h
-2d950401ac0c9ba296bdf20ff031034e8cee29f8  Models.h
-6ea9d4d242a9129ff2e3b221f1f4f6078a99545c  Queue.h
-b3a4d9c9fbc480e92d717346c291a2416cf6dfa4  Sorting.h
-9fde63e51467949a3305394a02d70cc69bb6d2ba  Stack.h
-3d6c8eebc66a06d4f1df99cab0e6678ff0ac9af3  main.cpp
+Combined study copy: clean GCC build; 113/113 checks and identical full outputs. Compile separately, never alongside main.cpp.
