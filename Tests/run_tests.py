@@ -3,7 +3,7 @@
 Usage: python3 run_tests.py /path/to/executable [group|all] [output_dir]
 No third-party Python packages required. Each group starts a fresh process.
 """
-import subprocess,sys,csv,json,pathlib
+import subprocess,sys,csv,json,pathlib,hashlib
 from dataclasses import dataclass
 @dataclass
 class Step:
@@ -47,15 +47,30 @@ def run(binary,g):
     assert p.returncode==0 and not p.stderr,(g,p.returncode,p.stderr)
     return rows,data,p.stdout
 
+def source_fingerprint():
+    root = pathlib.Path(__file__).resolve().parent.parent
+    names = ['AssemblySystem.h', 'BST.h', 'LinkedList.h', 'Models.h',
+             'Queue.h', 'Sorting.h', 'Stack.h', 'main.cpp']
+    if not all((root / name).is_file() for name in names):
+        return 'unavailable (source files not beside Tests directory)'
+    digest = hashlib.sha256()
+    for name in names:
+        digest.update(name.encode('utf-8') + b'\0')
+        digest.update(hashlib.sha256((root / name).read_bytes()).digest())
+    return digest.hexdigest()
+
 def main():
     binary=sys.argv[1]; selection=sys.argv[2] if len(sys.argv)>2 else 'all'; out=pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else None
     groups=list(G) if selection=='all' else [selection]; allrows=[]
+    source_hash=source_fingerprint()
+    binary_hash=hashlib.sha256(pathlib.Path(binary).read_bytes()).hexdigest()
     for g in groups:
         rows,data,raw=run(binary,g);allrows+=rows
         if out:
             out.mkdir(parents=True,exist_ok=True); (out/(g+'_input.txt')).write_text(data); (out/(g+'_stdout.txt')).write_text(raw)
         print(f'CS212 | FURNITURE ASSEMBLY REQUEST MANAGER | {g}',flush=True)
-        print('Executed C++ program / source fingerprint 63e5b14 / final-version')
+        print(f'Executed C++ program / binary SHA-256: {binary_hash}')
+        print(f'Adjacent source SHA-256: {source_hash} (not proof of binary provenance)')
         print('Selected captured outputs; repeated menus and setup steps omitted.\n')
         for row in rows:
             if row['evidence']:
