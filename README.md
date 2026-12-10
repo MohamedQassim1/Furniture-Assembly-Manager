@@ -1,6 +1,6 @@
 # Furniture Assembly Request Manager
 
-CS212 - Data Structures | Project 145 | Team 145 | CRN 7240 | C++17 | Final version
+CS212 - Data Structures | Project 145 | Team 145 | Practical Section 7240 | C++17 | Final version
 
 A console application for registering furniture assembly requests, tracking their required components, processing waiting requests in arrival order, and inspecting recent completions. All records are kept in memory during a single run.
 
@@ -129,7 +129,7 @@ The unchanged 737-line C++ source was freshly tested: GCC and Clang strict C++17
 
 `Tests/run_tests.py` prints the dynamically calculated SHA-256 of the adjacent eight source files (sorted filename + NUL + binary SHA-256 digest for each file) and the executable SHA-256 separately. The adjacent-source fingerprint is `5e767336608598884d6c4b765771da903f4b6f4fb75b0d30bdeffa8d5ed24ce6`; the earlier `63e5b1467c00526b19425658679959cdadc10ddf090279a35a437fcd18979345` is the verified SHA-256 under the earlier algorithm (sorted filename + NUL + raw bytes + NUL). Neither is a Git commit. The runner does not itself prove that the executable was built from those files; compile the source directly before running tests.
 
-The private repository remains the canonical submission. Evaluator access, official roster confirmation and Windows demonstration-laptop preflight remain pending. No eLearning submission has been made.
+This GitHub repository is the canonical submission package. Each member submits their own TXT on eLearning. Confirm the latest eLearning deadline, official roster and discussion schedule, and run the project on the demonstration laptop.
 
 ## Team and acknowledgement
 
